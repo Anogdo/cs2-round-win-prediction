@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "run": "runs/mirage_retrain_20261129",
+    "plan_sha256": "b156dddbc49a8168727d0ee5813ab81fa3e58f6d0837deff9ef82c91ff91c19a",
+    "splits_sha256": "611d7866f666d2b902189b2603f7d4aae7bb63ff99e991f126b40550730ee6a0",
+    "selection_lock_sha256": "077ac8ade66b917f8c0e9fbf9ede8cb0ec03e5d582e850ce661f2b1c80d1ebd4"
+  },
+  "feature_version": 1,
+  "feature_count": 47,
+  "seeds": [42, 7, 2026],
+  "primary_seed": 42,
+  "logistic_c": 1.0,
+  "max_window": 8,
+  "group_order": ["ct", "t", "difference", "global"],
+  "group_policy": "Place the 15 CT, 15 T and 15 CT-minus-T columns in separate tokens; global has elapsed time and XY centroid distance. Each group has its own affine 32-dimensional projection. Transformer reads the global token after one encoder layer. MLP concatenates the four identical projections and uses a 66-wide GELU layer. No extra group embeddings.",
+  "transformer": {"layers": 1, "hidden_dim": 32, "heads": 4, "feed_forward_dim": 64, "dropout": 0.1},
+  "group_mlp": {"hidden_dim": 66, "dropout": 0.1},
+  "candidates": {
+    "mlp1": {"kind": "plain_mlp", "schedule": "fixed", "history": false},
+    "small_fixed": {"kind": "plain_transformer", "schedule": "fixed", "history": false},
+    "small_warm": {"kind": "plain_transformer", "schedule": "warm_cosine", "history": false},
+    "group_fixed": {"kind": "group_transformer", "schedule": "fixed", "history": false},
+    "group_warm": {"kind": "group_transformer", "schedule": "warm_cosine", "history": false},
+    "group_mlp": {"kind": "group_mlp", "schedule": "fixed", "history": false},
+    "group_hist": {"kind": "group_transformer", "schedule": "fixed", "history": true},
+    "group_mlp_hist": {"kind": "group_mlp", "schedule": "fixed", "history": true}
+  },
+  "training": {
+    "seed": 42,
+    "device": "cuda:0",
+    "dtype": "float32",
+    "optimizer": "AdamW",
+    "batch_size": 64,
+    "eval_batch_size": 512,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "warmup_steps": 32,
+    "final_learning_rate": 0.0001,
+    "max_steps": 1536,
+    "first_epoch_interval": 32,
+    "selection_grid": [32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 512, 768, 1024, 1280, 1536],
+    "fixed_steps": [256, 512, 1024],
+    "primary_fixed_step": 512,
+    "policy": "Run the exact same optimizer-step budget for all arms and folds. Record eval losses at step 0, every 32 steps during the first epoch, all full epoch ends, all selection-grid steps, and the budget boundary. Warmup ramps linearly from peak/32 to peak, then cosine decays to 0.0001 at step 1536. Weight decay, fit weights, batch permutations and peak learning rate are matched. Do not select using receiving-fold losses."
+  },
+  "inner": {
+    "fit_event": "blast-open-rotterdam-2026",
+    "rio_event": "iem-rio-2026",
+    "rio_cutoff": "2026-04-14",
+    "earliest_counts": {"fit": 8, "select": 8, "calibration": 9},
+    "parent_by_fold": {"may": "rio_inner", "cologne": "may", "bounty_ewc": "cologne", "porto": "bounty_ewc"},
+    "rule": "For each arm take the first absolute grid step minimizing the unrounded three-seed mean log loss on the immediately preceding held-out block. Select a grouped Transformer configuration from group_fixed, group_warm, group_hist by the same inner loss, using that order for exact ties. Lock steps, configuration, temperatures and provenance before evaluating the receiving fold. Refit from initialization on all of its exact baseline fit matches, transferring absolute steps. Earlier held-out curves become eligible for later decisions."
+  },
+  "calibration": {
+    "temperature_bounds": [0.5, 3.0],
+    "reliability_bins": 10,
+    "policy": "Fit one scalar temperature per arm and neural seed, and one for deterministic logistic, by minimizing round-weighted log loss in log-temperature space. For May use the later Rio block, whose weights were fit in Rotterdam and steps chosen in earlier Rio. For subsequent outer folds pool raw selected logits from later Rio and earlier outer blocks; each was generated at its own earlier-selected step. Keep T fixed on the receiving fold. Fit on raw selected logits; compare raw and calibrated selected predictions on identical targets."
+  },
+  "history": {
+    "lag_seconds": [5, 10],
+    "lag_tolerance_seconds": 0.06,
+    "kill_time_cap_seconds": 30,
+    "policy": "Per side, append current minus lagged alive count and alive health at 5 and 10 seconds within the same recording-local round. Use 0 for a lag that is absent, and train-only median if an observed health value is missing. Append seconds since the last verified opposing-side kill up to and including the target tick to the global group, capped at 30 seconds with the same value before any enemy kill. History adds nine features with zero-initialized bias-free projections and preserves all common initial weights. Both history arms use exactly these extra features. Bomb events are for slicing errors only."
+  },
+  "bootstrap": {"unit": "match_id", "draws": 2000, "seed": 42, "confidence": 0.95},
+  "error_slices": {"elapsed_boundaries_seconds": [30, 60, 90], "confidence_threshold": 0.9, "largest_errors_per_model": 10},
+  "retrospective": "Score all locked primary-fold checkpoints and temperatures on the same 50 previously observed maps. Compare raw and calibrated, fixed and inner-selected. Load features and replay events for these maps only after the historical freeze.",
+  "reserved": "All Singapore Major stages are exclusive to the archived 49-map evaluation. Bucharest remains sealed.",
+  "timeline": {"fold": "bounty_ewc", "model": "best_group", "policy": "Use the exact seed-42 raw ticks and replay annotations from the previous FaZe vs The MongolZ presentation round. Show new matched logistic, one-token fixed-LR and the grouped Transformer selected in the earlier inner block, at their locked steps. Provide calibrated probabilities in the source table."}
+}

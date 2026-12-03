@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "question": "Compare round-win probabilities at identical V1 targets and isolate the effects of training duration, model capacity, dropout and recent in-round history.",
+  "archived_split_plan": "configs/mirage_dropout.json",
+  "archived_split_plan_sha256": "491ca27f76071f71bdaab3dc9e3ca5b90b59d49527f7edfd22c9a105ac05503a",
+  "feature_version": 1,
+  "feature_count": 47,
+  "preprocessing": "Fit unweighted medians and round-weighted mean/scale on each fit partition. Share across all arms. No missing-indicator features or post-fit calibration.",
+  "target_weighting": "Inverse snapshot count per recording-local round. Fit and score each round with total weight one.",
+  "seeds": [42, 7, 2026],
+  "primary_seed": 42,
+  "logistic_c": 1.0,
+  "max_window": 8,
+  "candidates": {
+    "mlp1": {"kind": "mlp", "window": 1, "hidden_dim": 32, "dropout": 0.1},
+    "original1": {"kind": "transformer", "window": 1, "layers": 2, "hidden_dim": 64, "heads": 4, "feed_forward_dim": 128, "dropout": 0.1},
+    "small1": {"kind": "transformer", "window": 1, "layers": 1, "hidden_dim": 32, "heads": 4, "feed_forward_dim": 64, "dropout": 0.1},
+    "small8": {"kind": "transformer", "window": 8, "layers": 1, "hidden_dim": 32, "heads": 4, "feed_forward_dim": 64, "dropout": 0.1},
+    "small1_d20": {"kind": "transformer", "window": 1, "layers": 1, "hidden_dim": 32, "heads": 4, "feed_forward_dim": 64, "dropout": 0.2}
+  },
+  "conditional_candidate": {
+    "mlp8": {"kind": "mlp", "window": 8, "hidden_dim": 32, "dropout": 0.1}
+  },
+  "history": "Keep the last one or up to eight archived targets from the same recording and round, ending at the current tick. Left-pad and mask absent positions. Both Transformer windows have the same initial parameters for a given seed, relative-position basis and batch permutation. The conditional MLP uses the same scaled windows with zeroed padding and the corresponding availability mask.",
+  "training": {
+    "seed": 42,
+    "device": "cuda:0",
+    "dtype": "float32",
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "batch_size": 64,
+    "eval_batch_size": 512,
+    "max_epochs": 20,
+    "first_epoch_eval_interval_steps": 32,
+    "minimum_epochs": 6,
+    "patience_full_epochs": 5,
+    "min_improvement": 0.0005,
+    "fixed_epochs": [1, 2]
+  },
+  "diagnostic": {"seed": 42, "targets_per_outcome": 32, "steps": 64, "loss_steps": [0, 8, 32, 64], "maximum_final_to_initial_loss": 0.8},
+  "selection": "For each candidate, fold and seed, record eval-mode losses at step 0, every 32 steps inside the first epoch, and every full epoch. Select the earliest absolute minimum development log loss after at least one update. Initialize patience at the best first-epoch checkpoint (including sub-epoch checkpoints). Reset patience only for an improvement of at least 0.0005 from the last patience reset, at a full-epoch check. Stop once at least six epochs have run and five consecutive full-epoch checks failed that reset, or at 20 epochs. Report fixed epochs 1 and 2 as well. The primary schedule for matched capacity, history and dropout contrasts is fixed epoch 2, chosen before training based on the previous shared-epoch study. The selected schedule is the primary descriptive algorithms table, with fixed schedules as sensitivity.",
+  "primary_fold": "bounty_ewc",
+  "folds": [
+    {"name": "may", "development_events": ["pgl-astana-2026", "iem-atlanta-2026"], "fit_matches": 25, "development_matches": 8},
+    {"name": "cologne", "development_events": ["iem-cologne-major-2026"], "fit_matches": 33, "development_matches": 14},
+    {"name": "bounty_ewc", "development_events": ["blast-bounty-2026-season-2-finals", "esports-world-cup-2026"], "fit_matches": 47, "development_matches": 10},
+    {"name": "porto", "development_events": ["blast-open-porto-2026"], "fit_matches": 57, "development_matches": 2}
+  ],
+  "fold_policy": "Use all verified historical events ending strictly before each development block. Hold each evaluation event together. Reuse exact archived development fit and development targets in the 47/10 fold. The 34-map out-of-fold pool has one historical development prediction per target per arm and seed. Each fold can contribute fit data to later folds. All development scores are historical; selected checkpoints used the same development fold for epoch selection.",
+  "bootstrap": {"unit": "match_id", "draws": 2000, "seed": 42, "confidence": 0.95},
+  "history_gate": {"fixed_epoch": 2, "minimum_improving_folds": 3, "criteria": "Require log-loss improvement for the seed-score mean on the 47/10 fold and at least three of four folds, every individual seed on the pooled historical folds, and a pooled mean paired 95% upper bound below zero at fixed epoch 2. The seed-score mean must also improve in pooled historical folds at their selected checkpoints. If all criteria pass, train and score the eight-snapshot MLP on the same folds and epoch rules before scoring the historical 50."},
+  "retrospective": {
+    "dataset": "data/datasets/mirage_holdout_50_v1",
+    "dataset_sha256": "be039c540e6138ce3a8e785fe5a0657ce355388898d4a37252a10ea2bb019424",
+    "matches": 50,
+    "rounds": 1099,
+    "samples": 20180,
+    "policy": "After locking the historical development artifacts, score the 47-map fit checkpoints and its logistic baseline on the previously observed 50 maps without refitting. Report as retrospective only, with any earlier 34-map scores as distinct references. No model changes based on these scores."
+  },
+  "reserved": {
+    "singapore_freeze": "results/mirage_singapore_freeze_20261121.json",
+    "singapore_freeze_sha256": "ff4833d6e19850d222e70bff02c341213c6bebb222517a609e3a89db293013a9",
+    "policy": "All stages of PGL Major Singapore 2026 are for the existing 49-map frozen model and its full-event prospective evaluation. Do not fit, score or select new candidates with Singapore; do not open Bucharest."
+  },
+  "timeline": {
+    "fold": "bounty_ewc",
+    "match_id": "hltv:2396016",
+    "policy": "Use the fixed Bounty match archived first by date. Choose the earliest valid round with a recorded plant, a completed defuse and a CT win, at least two sampled ticks after plant, and at least one earlier kill. If none exists use the earliest valid planted round with a verified terminal event and at least two sampled ticks after plant. Choose using replay events and target availability, before reading the round probabilities. Display the matched logistic baseline and small1 at the fold-selected seed-42 checkpoint."
+  }
+}

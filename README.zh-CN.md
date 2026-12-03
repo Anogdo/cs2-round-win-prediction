@@ -1,6 +1,10 @@
 # CS2 Mirage 回合胜率预测
 
 本项目用职业 CS2 Mirage 录像预测 CT 回合胜率，重点是在同一训练集上比较传统模型和 Transformer。
+
+[11 月 29 日进度](results/mirage_progress_20261129.md)记录了滚动重训、分组模型和选手级模型的比较。
+课程材料见[展示](poster/README.md)和[报告](report/README.md)。
+
 用相同的 34 场训练数据，在已观察的 50 场比赛上，逻辑回归、单快照 Transformer、最多 8 快照的
 Transformer 和归档 XGBoost 的 log loss 分别为 **0.4322、0.4348、0.4386、0.4435**。
 单快照相对逻辑回归的 95% 配对区间跨 0，加入历史快照的效果随随机种子变化。
@@ -8,8 +12,8 @@ Transformer 和归档 XGBoost 的 log loss 分别为 **0.4322、0.4348、0.4386�
 
 后续实验已完成 200 轮训练、16／24／32 场训练规模对比、47 场扩充和 dropout 消融。
 长训练出现过拟合。面向新加坡 Major 的独立评估已冻结，两个模型都使用 **49 场（1,079 个回合、19,460 个时点）**训练。
-主比较采用 seed 42、第 1 轮、dropout 0.10 的单快照 Transformer 和配对逻辑回归。新加坡 Major Mirage 待评分。
-[结果与曲线](results/README.md) · [冻结规则](docs/mirage_temporal_experiment.md#frozen-singapore-evaluation)
+主比较采用 seed 42、第 1 轮、dropout 0.10 的单快照 Transformer 和配对逻辑回归。第一阶段已核验 10 场 Mirage，待补齐其余赛段后进行整届评分。
+[结果与曲线](results/README.md) · [冻结规则](docs/mirage_temporal_experiment.md#frozen-singapore-evaluation) · [第一阶段入库](results/mirage_progress_20261129.md#singapore-stage-1)
 
 此前的分段回合审计、人数/时间/下包分组、比赛聚类区间、V1/V2 与 RTX CUDA 对照见
 [Mirage 审计及模型对照](docs/phase2_mirage_audit_20261117.md)。50 场已经观察过，只能作为探索集；

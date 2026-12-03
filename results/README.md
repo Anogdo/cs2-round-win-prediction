@@ -1,5 +1,9 @@
 # Results
 
+## November 29 model comparisons
+
+The three follow-up experiments cover rolling retraining, grouped attention, and player-level inputs. In the 34-map historical outer folds for the player-level comparison, the V1 small MLP scored 0.44374 and V1 logistic regression scored 0.44625. The 95% paired log-loss interval for their difference includes zero. [Model comparisons and Singapore Stage 1 intake](mirage_progress_20261129.md)
+
 ## Matched model comparison and follow-ups
 
 The matched 34-map fit produced retrospective log losses of **0.4322** for logistic regression, **0.4348** for the single-snapshot Transformer, **0.4386** for the history Transformer, and **0.4435** for the archived CUDA XGBoost reference. All models use the same 50 previously observed evaluation maps. The Transformer results shown here use seed 42. [Matched results and paired intervals](../docs/mirage_temporal_experiment.md#follow-up-identical-34-map-training-set-november-21-2026)

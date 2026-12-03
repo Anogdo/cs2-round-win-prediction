@@ -1,0 +1,181 @@
+{
+  "stage": 1,
+  "map_name": "de_mirage",
+  "team_aliases": {
+    "imperial esports": "Imperial",
+    "team liquid": "Liquid",
+    "gosh": "BC.Game",
+    "faze clan": "FaZe"
+  },
+  "gosh_alias_source": "https://www.hltv.org/news/45947/pgl-announces-name-changes-for-four-teams-at-singapore-major",
+  "scope": "Singapore Stage 1 intake only; part of the frozen prospective evaluation.",
+  "prospective_freeze_sha256": "ff4833d6e19850d222e70bff02c341213c6bebb222517a609e3a89db293013a9",
+  "archives": [
+    {
+      "match_id": "hltv:2400494",
+      "matchup": "HEROIC vs Imperial",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-24",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400494/heroic-vs-imperial-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "HEROIC": 6,
+        "Imperial": 13
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-heroic-vs-imperial-mirage-2oGBn9UzYuQZgJB-soAPjU.rar",
+      "archive_size_bytes": 185748739,
+      "archive_sha256": "0cb5951b9b3487fe3958d8d0b18c5813b881bc8bf45615703299bf3362abad4e",
+      "single_map_bo1_entry": "heroic-vs-imperial-mirage.dem",
+      "mirage_member": "heroic-vs-imperial-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400496",
+      "matchup": "Ninjas in Pyjamas vs M80",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-24",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400496/ninjas-in-pyjamas-vs-m80-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "Ninjas in Pyjamas": 13,
+        "M80": 10
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-ninjas-in-pyjamas-vs-m80-mirage-UC4mMmXvMnZQseP3CynMGo.rar",
+      "archive_size_bytes": 239992628,
+      "archive_sha256": "696fb3f68833c4bc5bef52c318564ce8f01e60d0da8a281877eb86873946e372",
+      "single_map_bo1_entry": "ninjas-in-pyjamas-vs-m80-mirage.dem",
+      "mirage_member": "ninjas-in-pyjamas-vs-m80-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400560",
+      "matchup": "9z vs M80",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-24",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400560/9z-vs-m80-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "9z": 8,
+        "M80": 13
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-9z-vs-m80-mirage-3dzVWk1hd_evGyTDYeJln5.rar",
+      "archive_size_bytes": 223577878,
+      "archive_sha256": "85972f95bd600faaae7aff9beec77c9d15ed52cf03141d621ed7171e83123585",
+      "single_map_bo1_entry": "9z-vs-m80-mirage.dem",
+      "mirage_member": "9z-vs-m80-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400563",
+      "matchup": "Liquid vs Wildcard",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-24",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400563/liquid-vs-wildcard-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "Liquid": 13,
+        "Wildcard": 8
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-liquid-vs-wildcard-mirage-MmTnr7lrnY0rNn3JtrfZuX.rar",
+      "archive_size_bytes": 193504869,
+      "archive_sha256": "5a07da6a45a856dc6b77395d78aa38552afc5927331f9a13373c4e03622ac06f",
+      "single_map_bo1_entry": "liquid-vs-wildcard-mirage.dem",
+      "mirage_member": "liquid-vs-wildcard-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400564",
+      "matchup": "FaZe vs BC.Game",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-24",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400564/faze-vs-bcgame-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "FaZe": 13,
+        "BC.Game": 3
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-faze-vs-bcgame-mirage-m2xRX3GZs5WcFoTQDQBgO6.rar",
+      "archive_size_bytes": 155913714,
+      "archive_sha256": "ca35d96460a5888b62f0f0e9cbe360dad05d3a82e62b43ec17267df39d12dd2f",
+      "single_map_bo1_entry": "faze-vs-bcgame-mirage.dem",
+      "mirage_member": "faze-vs-bcgame-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400566",
+      "matchup": "Eternal Fire vs 100 Thieves",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-25",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400566/eternal-fire-vs-100-thieves-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "Eternal Fire": 13,
+        "100 Thieves": 6
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-eternal-fire-vs-100-thieves-mirage-6UaH-vWNy2md1kt6IxOCH8.rar",
+      "archive_size_bytes": 179929666,
+      "archive_sha256": "a2837bd6cdb5fa181a4bcbf20456d467de9daf0ec6dcbc54936897ab552b8a0b",
+      "single_map_bo1_entry": "eternal-fire-vs-100-thieves-mirage.dem",
+      "mirage_member": "eternal-fire-vs-100-thieves-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400570",
+      "matchup": "9z vs DENDELE",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-25",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400570/9z-vs-dendele-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "9z": 13,
+        "DENDELE": 5
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-9z-vs-dendele-bo3-J8XfReGwC9uh2m3Mr55T-1.rar",
+      "archive_size_bytes": 337941984,
+      "archive_sha256": "04d923c5010593a73cca0af1bcbf8c7fccf092c8318606b270512049154a19a4",
+      "mirage_member": "9z-vs-dendele-m1-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400574",
+      "matchup": "HEROIC vs FaZe",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-26",
+      "map_index": 1,
+      "url": "https://www.hltv.org/matches/2400574/heroic-vs-faze-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "HEROIC": 13,
+        "FaZe": 3
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-heroic-vs-faze-bo3-FkKo6uTZHRpBNKfWigo0HF.rar",
+      "archive_size_bytes": 553229810,
+      "archive_sha256": "851057f87c6becdf3177770c8b758833e7e9bab464cf58dd5e32f421df342748",
+      "mirage_member": "heroic-vs-faze-m1-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400580",
+      "matchup": "Imperial vs Wildcard",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-27",
+      "map_index": 2,
+      "url": "https://www.hltv.org/matches/2400580/imperial-vs-wildcard-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "Imperial": 11,
+        "Wildcard": 13
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-imperial-vs-wildcard-bo3-8sbfxVM31JATFh4T_QrCaK.rar",
+      "archive_size_bytes": 722712643,
+      "archive_sha256": "87525bd684d4cdc99f20496aa21ce2c5461f3360a626658ed688ff38720cf73b",
+      "mirage_member": "imperial-vs-wildcard-m2-mirage.dem"
+    },
+    {
+      "match_id": "hltv:2400581",
+      "matchup": "M80 vs 100 Thieves",
+      "event": "pgl-major-singapore-2026-stage-1",
+      "match_date": "2026-11-27",
+      "map_index": 3,
+      "url": "https://www.hltv.org/matches/2400581/m80-vs-100-thieves-pgl-major-singapore-2026-stage-1",
+      "expected_score": {
+        "M80": 5,
+        "100 Thieves": 13
+      },
+      "archive": "pgl-major-singapore-2026-stage-1-m80-vs-100-thieves-bo3-P8oZMde5hSHHdcvhkcwbg_.rar",
+      "archive_size_bytes": 645104417,
+      "archive_sha256": "2ce53877650d71d27565ccde1f1b23218703235830684e76f22b65003ddd162a",
+      "mirage_member": "m80-vs-100-thieves-m3-mirage.dem"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage round 9 | Frozen replay</title>
+<style>
+:root { color-scheme: light; --ink:#142931; --muted:#3b5760; --paper:#f4f8f8; --border:#b9ccd0; --teal:#006c65; --navy:#173c62; --purple:#683c86; --orange:#93430e; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:Arial, sans-serif; }
+main { max-width:1280px; margin:auto; padding:29px 36px 24px; }
+.top { display:flex; justify-content:space-between; align-items:start; gap:16px; }
+.quiet { color:var(--muted); font-size:15px; margin:0; }
+h1 { font-size:clamp(29px,4.1vw,52px); margin:9px 0 8px; line-height:1.03; letter-spacing:-.035em; }
+h2 { font-size:24px; margin:0 0 10px; }
+.pill { border:1px solid var(--border); padding:7px 10px; font-size:14px; white-space:nowrap; }
+.arena { display:grid; grid-template-columns:minmax(0, 1fr) minmax(245px, 295px); gap:26px; margin-top:19px; }
+.chart { background:#fff; border:1px solid var(--border); padding:8px 12px 4px; min-width:0; }
+.chart-bar { display:flex; align-items:center; justify-content:space-between; padding:0 8px; gap:4px; }
+.chart-bar .quiet { font-weight:bold; }
+.plain { color:var(--teal); border:0; background:none; padding:8px; font-size:14px; text-decoration:underline; }
+svg { display:block; width:100%; height:auto; }
+.state { position:relative; padding:16px 0 0; border-top:3px solid var(--teal); }
+.clock { font-size:50px; line-height:1; font-weight:bold; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.clock small { font-size:22px; margin-left:4px; }
+#tick { margin:7px 0 13px; }
+#alive,#bomb { margin:5px 0; font-weight:bold; font-size:21px; }
+#bomb { color:var(--orange); }
+#bomb.done { color:var(--teal); }
+.probabilities { list-style:none; padding:0; margin:16px 0 0; }
+.probabilities li { display:flex; justify-content:space-between; gap:8px; align-items:center; border-top:1px solid var(--border); padding:7px 0; font-size:17px; }
+.probabilities li strong { font-size:25px; font-variant-numeric:tabular-nums; }
+.swatch { display:inline-block; font-weight:bold; margin-right:5px; width:19px; }
+.logistic { color:var(--navy); }
+.pooled_mlp { color:var(--teal); }
+.transformer { color:var(--purple); }
+#forecast-label { margin-top:8px; }
+.controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:17px; }
+button { font:inherit; color:var(--ink); border:1px solid #8ca3ab; border-radius:3px; background:#fff; padding:9px 12px; cursor:pointer; }
+button.primary { background:var(--teal); color:#fff; border-color:var(--teal); font-weight:bold; }
+button:disabled { opacity:.53; cursor:default; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid #1368a0; outline-offset:2px; }
+label { font-size:14px; color:var(--muted); margin-left:5px; }
+input { width:clamp(140px,20vw,260px); accent-color:var(--teal); }
+.context { display:grid; grid-template-columns:1fr 1fr; column-gap:26px; margin-top:16px; padding-top:13px; border-top:1px solid var(--border); }
+.context p { line-height:1.35; margin:0 0 6px; font-size:clamp(15px,1.5vw,18px); }
+#headline { font-weight:bold; }
+.event-list { padding:0; margin:0; list-style:none; color:var(--muted); font-size:14px; line-height:1.34; }
+.event-list time { color:var(--ink); font-variant-numeric:tabular-nums; font-weight:bold; }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.footer { display:flex; gap:8px 20px; flex-wrap:wrap; margin-top:14px; color:var(--muted); font-size:13px; }
+.footer a { color:var(--teal); }
+@media (max-width:800px) { main { padding:20px; } .arena { grid-template-columns:1fr; gap:14px; } .state { grid-row:1; } .probabilities { display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; } .probabilities li { gap:8px; } .pill { white-space:normal; text-align:right; } .clock { font-size:38px; } .context { grid-template-columns:1fr; row-gap:8px; } }
+@media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <p class="quiet">STAT UN3108 · CS2 Mirage · Round 9</p>
+      <h1>FaZe vs The MongolZ</h1>
+      <p class="quiet">FaZe on CT · BLAST Bounty 2026 · 5-second snapshots</p>
+    </div>
+    <span class="pill" id="mode">Frozen predictions · offline replay</span>
+  </div>
+  <div class="arena">
+    <section class="chart" aria-label="Round win probability chart">
+      <div class="chart-bar">
+        <p class="quiet">Predicted CT win probability</p>
+        <button type="button" class="plain" id="zoom">Show full round</button>
+      </div>
+      <svg id="plot" viewBox="0 0 780 330" role="img" aria-labelledby="plot-title plot-desc">
+        <title id="plot-title">CT win probability through the selected frame</title>
+        <desc id="plot-desc"></desc>
+        <g id="ink"></g>
+      </svg>
+    </section>
+    <section class="state" aria-label="Current replay frame">
+      <div class="clock"><span id="seconds"></span><small>s</small></div>
+      <p class="quiet" id="tick"></p>
+      <p id="alive"></p>
+      <p id="bomb"></p>
+      <ul class="probabilities">
+        <li class="logistic"><span><span class="swatch" aria-hidden="true">●</span>V1 logistic</span><strong id="logistic"></strong></li>
+        <li class="pooled_mlp"><span><span class="swatch" aria-hidden="true">■</span>Pooled MLP</span><strong id="pooled_mlp"></strong></li>
+        <li class="transformer"><span><span class="swatch" aria-hidden="true">▲</span>Transformer</span><strong id="transformer"></strong></li>
+      </ul>
+      <p class="quiet" id="forecast-label"></p>
+    </section>
+  </div>
+  <nav class="controls" aria-label="Playback controls">
+    <button type="button" id="back">← Back</button>
+    <button type="button" class="primary" id="next">Next 5 s →</button>
+    <button type="button" id="reset">Reset to 115 s</button>
+    <label for="scrub">Replay through revealed frames</label>
+    <input type="range" id="scrub" min="0" step="1">
+  </nav>
+  <div class="context">
+    <div><p id="headline"></p><p id="detail"></p></div>
+    <ul class="event-list" id="events" aria-label="Verified events through this frame"></ul>
+  </div>
+  <p id="announcement" aria-live="polite" class="visually-hidden"></p>
+  <div class="footer">
+    <span>Elapsed from freeze end. Dashed markers are exact replay events.</span>
+    <span>Seed 42 · inner-selected checkpoints · probabilities shown at snapshot ticks.</span>
+    <a href="./mirage_replay_fallback.pdf">Static PDF</a>
+  </div>
+  <noscript>JavaScript is needed to step through this local playback. Open the static PDF above for the same frames.</noscript>
+</main>
+<script type="application/json" id="evidence">{"match":{"event":"blast-bounty-2026-season-2-finals","match_id":"hltv:2396016","map_id":"hltv:2396016:m2","part_index":"1","demo_sha256":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808","match_date":"2026-07-31"},"replay":"data/raw/phase2_validation_more/extracted_v1/hltv-2396016/faze-vs-the-mongolz-m2-mirage.dem","match_url":"https://www.hltv.org/matches/2396016/faze-vs-the-mongolz-blast-bounty-2026-season-2-finals","round_num":9,"result":{"tick":91686,"winner":"CT","reason":"bomb_defused","ct_team_clan_name":"FaZe","t_team_clan_name":"MongolZ"},"markers":[{"event":"freeze_end","tick":83586,"elapsed_seconds":0,"attacker":null,"player":null},{"event":"first_kill","tick":85101,"elapsed_seconds":23.671875,"attacker":"910","player":"frozen"},{"event":"plant","tick":89140,"elapsed_seconds":86.78125,"attacker":null,"player":"bLitz"},{"event":"last_t_kill","tick":91236,"elapsed_seconds":119.53125,"attacker":"jcobbb","player":"bLitz"},{"event":"defuse","tick":91686,"elapsed_seconds":126.5625,"attacker":null,"player":"jcobbb"}],"seed":42,"prediction_ticks":26,"selection_event":"cologne","neural_steps":{"player_pool":352,"player_transformer":288},"samples":[{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:83586","logistic":0.5242847426738696,"pooled_mlp":0.5809553136083502,"transformer":0.49872890016084187,"tick":83586,"elapsed_seconds":0,"ct_alive_count":5,"t_alive_count":5,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:83906","logistic":0.5702947098997152,"pooled_mlp":0.5575950209336815,"transformer":0.5174403710626095,"tick":83906,"elapsed_seconds":5,"ct_alive_count":5,"t_alive_count":5,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:84226","logistic":0.5948233130342003,"pooled_mlp":0.5683474758748134,"transformer":0.5079194277621928,"tick":84226,"elapsed_seconds":10,"ct_alive_count":5,"t_alive_count":5,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:84546","logistic":0.632506093605438,"pooled_mlp":0.5827693030391968,"transformer":0.5504650530490441,"tick":84546,"elapsed_seconds":15,"ct_alive_count":5,"t_alive_count":5,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:84866","logistic":0.6049684192031772,"pooled_mlp":0.5590621672841329,"transformer":0.5300041748086942,"tick":84866,"elapsed_seconds":20,"ct_alive_count":5,"t_alive_count":5,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:85186","logistic":0.2915696650980712,"pooled_mlp":0.2735542426029789,"transformer":0.3070954133479083,"tick":85186,"elapsed_seconds":25,"ct_alive_count":4,"t_alive_count":5,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:85506","logistic":0.700017106228897,"pooled_mlp":0.6547526624232199,"transformer":0.6715744590243226,"tick":85506,"elapsed_seconds":30,"ct_alive_count":3,"t_alive_count":3,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:85826","logistic":0.8252359494828485,"pooled_mlp":0.8102425487933604,"transformer":0.9011474771052976,"tick":85826,"elapsed_seconds":35,"ct_alive_count":3,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:86146","logistic":0.547093063393073,"pooled_mlp":0.38352851171347424,"transformer":0.31758838864038963,"tick":86146,"elapsed_seconds":40,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:86466","logistic":0.5881971430109556,"pooled_mlp":0.46341525891011,"transformer":0.4304959636369508,"tick":86466,"elapsed_seconds":45,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:86786","logistic":0.6026141626086192,"pooled_mlp":0.5533110581719254,"transformer":0.5227299988696481,"tick":86786,"elapsed_seconds":50,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:87106","logistic":0.5907311706713433,"pooled_mlp":0.5829294182744512,"transformer":0.4713193946270822,"tick":87106,"elapsed_seconds":55,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:87426","logistic":0.47164020059264106,"pooled_mlp":0.45742141092737537,"transformer":0.4648861876324988,"tick":87426,"elapsed_seconds":60,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:87746","logistic":0.3737921841357989,"pooled_mlp":0.3742936977986422,"transformer":0.41354489458545207,"tick":87746,"elapsed_seconds":65,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:88066","logistic":0.24589313812312935,"pooled_mlp":0.29087501188867926,"transformer":0.2738305614915136,"tick":88066,"elapsed_seconds":70,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:88386","logistic":0.18782617412009273,"pooled_mlp":0.24074938365276374,"transformer":0.25749626897664013,"tick":88386,"elapsed_seconds":75,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:88706","logistic":0.1285519684362437,"pooled_mlp":0.16620566800816605,"transformer":0.17548663260262168,"tick":88706,"elapsed_seconds":80,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:89026","logistic":0.1375518526362303,"pooled_mlp":0.15305748619686424,"transformer":0.17318972300831809,"tick":89026,"elapsed_seconds":85,"ct_alive_count":2,"t_alive_count":2,"bomb_active":0},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:89346","logistic":0.15546356688740304,"pooled_mlp":0.10173385072072282,"transformer":0.10368395463440172,"tick":89346,"elapsed_seconds":90,"ct_alive_count":2,"t_alive_count":2,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:89666","logistic":0.18743942813082923,"pooled_mlp":0.12822362764598222,"transformer":0.11785954447163358,"tick":89666,"elapsed_seconds":95,"ct_alive_count":2,"t_alive_count":2,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:89986","logistic":0.2096559651019401,"pooled_mlp":0.12089646724884659,"transformer":0.1151013356089625,"tick":89986,"elapsed_seconds":100,"ct_alive_count":2,"t_alive_count":2,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:90306","logistic":0.2562626260505452,"pooled_mlp":0.1736707414556756,"transformer":0.14713850934539488,"tick":90306,"elapsed_seconds":105,"ct_alive_count":2,"t_alive_count":2,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:90626","logistic":0.6160197457972694,"pooled_mlp":0.5888100292841851,"transformer":0.6561767074436535,"tick":90626,"elapsed_seconds":110,"ct_alive_count":2,"t_alive_count":1,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:90946","logistic":0.4334393774333634,"pooled_mlp":0.36631438563402324,"transformer":0.2738535317089852,"tick":90946,"elapsed_seconds":115,"ct_alive_count":1,"t_alive_count":1,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:91266","logistic":0.8750353498354562,"pooled_mlp":0.8941441804447291,"transformer":0.8818513679344038,"tick":91266,"elapsed_seconds":120,"ct_alive_count":1,"t_alive_count":0,"bomb_active":1},{"sample_id":"14afe78582ea49c2d75ad219fb3bd0aa68833263ee7f60ba7c2b68c53d9cd808:8:91586","logistic":0.8721610097523034,"pooled_mlp":0.8907836551862972,"transformer":0.8954018457800094,"tick":91586,"elapsed_seconds":125,"ct_alive_count":1,"t_alive_count":0,"bomb_active":1}]}</script>
+<script>
+"use strict";
+const round = JSON.parse(document.getElementById("evidence").textContent);
+const {samples, markers, result} = round;
+const plant = markers.find(marker => marker.event === "plant");
+const finish = markers.find(marker => marker.event === "defuse");
+const opening = samples.findIndex(sample => sample.elapsed_seconds === 115);
+const end = samples.length;
+const byId = id => document.getElementById(id);
+let frame = opening;
+let frontier = opening;
+let fullRange = false;
+
+const series = [
+  {key:"logistic",color:"#173c62",shape:"circle",dash:""},
+  {key:"pooled_mlp",color:"#006c65",shape:"square",dash:"8 4"},
+  {key:"transformer",color:"#683c86",shape:"triangle",dash:"3 4"},
+];
+const eventLabels = {
+  first_kill:"First kill",
+  plant:"bLitz plants the bomb",
+  last_t_kill:"jcobbb eliminates the last T",
+  defuse:"jcobbb completes the defuse",
+};
+
+function svg(name, attributes, label) {
+  const element = document.createElementNS("http://www.w3.org/2000/svg",name);
+  for (const [key,value] of Object.entries(attributes)) element.setAttribute(key,value);
+  if (label !== undefined) element.textContent=label;
+  return element;
+}
+
+function draw(currentTick, currentTime, prediction) {
+  const ink = byId("ink");
+  ink.replaceChildren();
+  const x0 = fullRange || currentTime < 85 ? 0 : 85;
+  const xMax = 130, top = 17, left = 63, right = 755, bottom = 281;
+  const x = t => left + (right-left)*(t-x0)/(xMax-x0);
+  const y = p => bottom - (bottom-top)*p;
+  const line = (x1,y1,x2,y2,stroke,width,dash = "") =>
+    svg("line",{x1,y1,x2,y2,stroke,"stroke-width":width,"stroke-dasharray":dash});
+  const text = (x,y,label,anchor = "middle") =>
+    svg("text",{x,y,fill:"#3b5760","font-size":15,"text-anchor":anchor},label);
+  if (currentTime >= x0) {
+    ink.append(svg("rect",{x:x(currentTime),y:top,width:right-x(currentTime),height:bottom-top,fill:"#f0f4f5"}));
+  }
+  for (const p of [0,.25,.5,.75,1]) {
+    ink.append(line(left,y(p),right,y(p),"#d4e0e2",1));
+    ink.append(text(left-10,y(p)+5,`${100*p}%`,"end"));
+  }
+  const xTicks = x0 === 0 ? [0,25,50,75,100,125] : [85,95,105,115,125];
+  for (const t of xTicks) ink.append(text(x(t),bottom+23,`${t}`));
+  ink.append(text((left+right)/2,323,"Elapsed since freeze end (s)"));
+  for (const marker of markers) {
+    if (!eventLabels[marker.event] || marker.elapsed_seconds < x0 || marker.tick > currentTick) continue;
+    const v = x(marker.elapsed_seconds);
+    const eventLine = line(v,top,v,bottom,"#93430e",2,"5 5");
+    eventLine.append(svg("title",{},`${marker.elapsed_seconds.toFixed(2)} s · ${eventLabels[marker.event]}`));
+    ink.append(eventLine);
+  }
+  if (currentTick !== finish.tick) ink.append(line(x(currentTime),top,x(currentTime),bottom,"#718a91",1.4));
+  const visible = samples.filter(sample => sample.elapsed_seconds >= x0 && sample.tick <= currentTick);
+  for (const {key,color,shape,dash} of series) {
+    const points = visible.map(sample => `${x(sample.elapsed_seconds)},${y(sample[key])}`).join(" ");
+    ink.append(svg("polyline",{points,fill:"none",stroke:color,"stroke-width":3,"stroke-dasharray":dash,"stroke-linejoin":"round"}));
+    const px = x(prediction.elapsed_seconds), py = y(prediction[key]);
+    const marker = shape === "circle" ? svg("circle",{cx:px,cy:py,r:5,fill:color})
+      : shape === "square" ? svg("rect",{x:px-4.5,y:py-4.5,width:9,height:9,fill:color})
+      : svg("polygon",{points:`${px},${py-6} ${px-5.5},${py+4} ${px+5.5},${py+4}`,fill:color});
+    ink.append(marker);
+  }
+  byId("plot-desc").textContent = `Frozen V1 logistic, pooled MLP and Transformer forecasts through ${prediction.elapsed_seconds} seconds.`;
+}
+
+function render() {
+  const terminal = frame === end;
+  const sample = terminal ? samples.at(-1) : samples[frame];
+  const tick = terminal ? result.tick : sample.tick;
+  const time = terminal ? finish.elapsed_seconds : sample.elapsed_seconds;
+  byId("seconds").textContent = terminal ? time.toFixed(2) : time.toFixed(0);
+  byId("tick").textContent = `Demo tick ${tick.toLocaleString("en-US")}`;
+  byId("alive").textContent = `${sample.ct_alive_count} CT vs ${sample.t_alive_count} T alive${terminal ? " at 125 s" : ""}`;
+  byId("bomb").textContent = terminal ? "Bomb defused" : sample.bomb_active ? "Bomb planted · active" : "Bomb unplanted";
+  byId("bomb").classList.toggle("done",terminal);
+  for (const {key} of series) byId(key).textContent = `${(100*sample[key]).toFixed(1)}%`;
+  byId("forecast-label").textContent = terminal ? "Last model forecast · 125 s" : `Forecasts at ${time} s`;
+  const lastTick = markers.find(marker => marker.event === "last_t_kill").tick;
+  if (terminal) {
+    byId("headline").textContent = "Observed result: FaZe win as CT.";
+    byId("detail").textContent = "The defuse ended the round. The models last scored the 125 s tick.";
+  } else if (tick >= lastTick) {
+    byId("headline").textContent = "The last T is down. What still has to happen?";
+    byId("detail").textContent = "Bomb state and live-player counts match this tick. Other inputs can also change between snapshots.";
+  } else if (frame === opening) {
+    byId("headline").textContent = "Audience vote: will the CT forecast rise, fall, or stay close in five seconds?";
+    byId("detail").textContent = "The last CT and last T are alive, with the bomb ticking.";
+  } else {
+    byId("headline").textContent = `Five-second snapshot at ${time} s.`;
+    byId("detail").textContent = tick >= plant.tick ? "The planted bomb remains active." : "The round is in progress.";
+  }
+  const shown = markers.filter(marker => eventLabels[marker.event] && marker.tick <= tick);
+  byId("events").replaceChildren(...shown.map(marker => {
+    const item = document.createElement("li");
+    const eventTime = document.createElement("time");
+    eventTime.textContent = `${marker.elapsed_seconds.toFixed(2)} s`;
+    item.append(eventTime,` · ${eventLabels[marker.event]}`);
+    return item;
+  }));
+  byId("announcement").textContent = `${byId("seconds").textContent} seconds. ${byId("alive").textContent}. ${byId("bomb").textContent}. ${byId("headline").textContent}`;
+  byId("scrub").max = frontier;
+  byId("scrub").value = frame;
+  byId("scrub").setAttribute("aria-valuetext",`${byId("seconds").textContent} seconds${terminal ? ", observed result" : ""}`);
+  byId("back").disabled = frame === 0;
+  byId("next").disabled = terminal;
+  byId("next").textContent = terminal ? "Round ended" : frame === end-1 ? "Show round result →" : "Next 5 s →";
+  byId("zoom").textContent = fullRange ? "Focus on final 45 s" : "Show full round";
+  draw(tick,time,sample);
+}
+function step(direction) {
+  frame = Math.max(0,Math.min(end,frame+direction));
+  frontier = Math.max(frontier,frame);
+  render();
+}
+byId("back").addEventListener("click",() => step(-1));
+byId("next").addEventListener("click",() => step(1));
+byId("reset").addEventListener("click",() => { frame = opening; frontier = opening; fullRange = false; render(); });
+byId("scrub").addEventListener("input",event => { frame = Number(event.target.value); render(); });
+byId("zoom").addEventListener("click",() => { fullRange = !fullRange; render(); });
+document.addEventListener("keydown",event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target === byId("scrub")) return;
+  if (["ArrowLeft","ArrowRight"].includes(event.key)) {
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  }
+});
+render();
+</script>
+</body>
+</html>

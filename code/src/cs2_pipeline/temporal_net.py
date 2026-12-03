@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -109,13 +110,14 @@ def cuda_environment(device_name: str) -> tuple[torch.device, dict[str, Any]]:
 
 
 def train_epoch(
-    model: WindowTransformer,
+    model: nn.Module,
     optimizer: torch.optim.Optimizer,
     data: DeviceWindows,
     batch_size: int,
     shuffle: torch.Generator,
     *,
     verify_step: bool = False,
+    on_step: Callable[[int], None] | None = None,
 ) -> dict[str, Any]:
     model.train()
     device = data.values.device
@@ -169,6 +171,9 @@ def train_epoch(
                 "seconds": time.perf_counter() - step_start,
                 "peak_allocated_mib": torch.cuda.max_memory_allocated(device) / 2**20,
             }
+        if on_step is not None:
+            on_step(step + 1)
+            model.train()
     log_loss = (weighted_total / data.weights.sum()).item()
     torch.cuda.synchronize(device)
     if not math.isfinite(log_loss):
@@ -184,7 +189,7 @@ def train_epoch(
 
 
 @torch.inference_mode()
-def predict(model: WindowTransformer, data: DeviceWindows, batch_size: int) -> np.ndarray:
+def predict(model: nn.Module, data: DeviceWindows, batch_size: int) -> np.ndarray:
     model.eval()
     logits = torch.cat(
         [

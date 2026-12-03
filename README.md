@@ -4,6 +4,8 @@ A STAT UN3108 study of Counter-Terrorist (CT) round win probabilities in profess
 
 [中文项目文档](README.zh-CN.md) · [Experimental design](docs/mirage_temporal_experiment.md) · [Data and setup](data/README.md) · [Results](results/README.md)
 
+The [November 29 progress update](results/mirage_progress_20261129.md) covers the rolling, grouped, and player-level model comparisons. The course drafts are available under [Presentation](poster/README.md) and [Report](report/README.md).
+
 ## Study target
 
 How do traditional models and small Transformers compare when they are fitted on the same Mirage data? The original CS:GO study used changes in round win probability to value in-game actions. This project investigates its probability estimation step and the improvement in prediction as a round progresses, motivated by Table II and Figure 6. The Transformer experiments also test recent history, training duration, training set size, and dropout. [Xenopoulos, Doraiswamy, and Silva (2020)](https://arxiv.org/abs/2011.01324)
@@ -29,7 +31,7 @@ On those 50 maps, the single-snapshot Transformer minus logistic regression log 
 
 With 32 training maps, longer Transformer training lowered training loss and raised development loss. After refitting on 34 maps, all three development-selected checkpoints had higher retrospective log loss than matched logistic regression. Expanding to 47 training maps lowered both candidates' development log loss for seed 42, with uncertainty around the gap. Dropout 0.20 reduced late overfitting and missed the prespecified requirement to improve mean log loss in every development cohort. [Follow-up experiments](docs/mirage_temporal_experiment.md#training-duration)
 
-The prospective PGL Major Singapore 2026 comparison uses 49 fit maps for both logistic regression and the single-snapshot Transformer. The candidate weights and scoring rules were frozen on November 21, 2026. Singapore scoring is pending. [Evaluation scope and frozen settings](docs/mirage_temporal_experiment.md#frozen-singapore-evaluation)
+The prospective PGL Major Singapore 2026 comparison uses 49 fit maps for both logistic regression and the single-snapshot Transformer. The candidate weights and scoring rules were frozen on November 21, 2026. The first stage has ten verified Mirage maps. Full-event scoring follows intake of the remaining stages. [Evaluation scope and frozen settings](docs/mirage_temporal_experiment.md#frozen-singapore-evaluation) · [Stage 1 intake](results/mirage_progress_20261129.md#singapore-stage-1)
 
 ## Run the temporal experiment
 
