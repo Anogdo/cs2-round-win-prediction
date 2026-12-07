@@ -19,4 +19,4 @@ Open the offline demo as a local HTML file. It starts 115 seconds after freeze t
 
 Place the final presentation PDF here for the scheduled presentation day. The class allows a poster or slides for a 10-minute presentation.
 
-Include the project title, authors and affiliations, motivation, methodology, results, conclusions, and references. The [results page](../results/README.md) has the measured comparisons and the [main README](../README.md#local-demo) gives the local demo command.
+Include the project title, authors and affiliations, motivation, methodology, results, conclusions, and references. The [results page](../results/README.md) has the measured comparisons and the [main README](../README.md#live-demo) explains how to open the offline replay.

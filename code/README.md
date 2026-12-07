@@ -8,4 +8,4 @@
 | [`tests/`](../tests/) | Unit and integration tests |
 | [`pyproject.toml`](../pyproject.toml) and [`uv.lock`](../uv.lock) | Python package metadata, command-line entry points, and locked dependencies |
 
-Run all commands from the repository root. [Public sample](../README.md#reproduce-the-single-demo-pipeline) · [Matched model experiments](../docs/mirage_temporal_experiment.md#follow-up-reproduction)
+Run all commands from the repository root. [Public sample](../README.md#reproduction) · [Matched model experiments](../docs/mirage_temporal_experiment.md#follow-up-reproduction)

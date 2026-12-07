@@ -1,5 +1,9 @@
 # Results
 
+## Matched round timing
+
+V1 logistic regression scores the same 644 historical held-out rounds at 0, 15, 30, 45 and 60 seconds. Log loss falls from 0.644 to 0.421. The paired 95% interval for the 60-second minus opening difference is [−0.266, −0.179]. This checks the direction of Figure 6 in the CS:GO paper among rounds with all five CS2 timestamps. [Exact metrics and error case](mirage_matched_timing_20261207.json) · [Reproduction](../docs/mirage_december_followups.md#reproduction)
+
 ## December evaluations
 
 | Cohort | Coverage | Evidence |

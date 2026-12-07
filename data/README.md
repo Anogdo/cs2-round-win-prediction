@@ -4,7 +4,7 @@ The inputs are professional Counter-Strike 2 replay files (`.dem`). The sample d
 
 ## Public sample
 
-Run `uv run --frozen python scripts/download_sample.py` from the repository root after installing the [dependencies](../README.md#reproduce-the-single-demo-pipeline). The script verifies the file size and SHA-256 for B8 vs Team Vitality, IEM Atlanta 2026, map 1 (Mirage). To place it manually, download the release asset listed in the manifest and save it as `data/raw/match.dem`. [Pinned sample manifest](../docs/demo_source.json), [Awpy fixtures](https://github.com/pnxenopoulos/awpy-fixtures)
+Run `uv run --frozen python scripts/download_sample.py` from the repository root after installing the [dependencies](../README.md#reproduction). The script verifies the file size and SHA-256 for B8 vs Team Vitality, IEM Atlanta 2026, map 1 (Mirage). To place it manually, download the release asset listed in the manifest and save it as `data/raw/match.dem`. [Pinned sample manifest](../docs/demo_source.json), [Awpy fixtures](https://github.com/pnxenopoulos/awpy-fixtures)
 
 ## Multi-match experiments
 

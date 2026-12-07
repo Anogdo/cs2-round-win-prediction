@@ -1,0 +1,77 @@
+{
+  "scope": "Four historical time folds, from the 34-map, 776-round out-of-fold evaluation",
+  "model": "47-column V1 logistic regression",
+  "selection": "Keep the same rounds at 0, 15, 30, 45 and 60 seconds after freeze end.",
+  "match_count": 34,
+  "round_count": 644,
+  "bootstrap": {
+    "unit": "match_id",
+    "draws": 2000,
+    "seed": 42,
+    "confidence": 0.95
+  },
+  "predictions_sha256": "0cf09c3c469ef73778754075d6b355cac2ae7ef7b5bb95f738cf9dff02d32f6d",
+  "scores": [
+    {
+      "elapsed_seconds": 0,
+      "log_loss": 0.6441291144878553,
+      "brier_score": 0.22756872130259168,
+      "roc_auc": 0.6513960080770425,
+      "accuracy_at_0_5": 0.5978260869565217,
+      "delta_log_loss_vs_opening": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    {
+      "elapsed_seconds": 15,
+      "log_loss": 0.6148371540134513,
+      "brier_score": 0.2147384520661023,
+      "roc_auc": 0.7082847934141038,
+      "accuracy_at_0_5": 0.6366459627329193,
+      "delta_log_loss_vs_opening": -0.029291960474403966,
+      "ci95_low": -0.04856017192097843,
+      "ci95_high": -0.012240719646998459
+    },
+    {
+      "elapsed_seconds": 30,
+      "log_loss": 0.5733411755656809,
+      "brier_score": 0.19844403395247656,
+      "roc_auc": 0.7643581081081081,
+      "accuracy_at_0_5": 0.6770186335403726,
+      "delta_log_loss_vs_opening": -0.07078793892217439,
+      "ci95_low": -0.10426205989455636,
+      "ci95_high": -0.03867934095486137
+    },
+    {
+      "elapsed_seconds": 45,
+      "log_loss": 0.5038333842842527,
+      "brier_score": 0.17165528163083846,
+      "roc_auc": 0.8251397949673811,
+      "accuracy_at_0_5": 0.7313664596273292,
+      "delta_log_loss_vs_opening": -0.14029573020360253,
+      "ci95_low": -0.18817871771256245,
+      "ci95_high": -0.1002256559417759
+    },
+    {
+      "elapsed_seconds": 60,
+      "log_loss": 0.4205246462222107,
+      "brier_score": 0.13898404004888634,
+      "roc_auc": 0.8847468157812985,
+      "accuracy_at_0_5": 0.7996894409937888,
+      "delta_log_loss_vs_opening": -0.22360446826564456,
+      "ci95_low": -0.26640960777487,
+      "ci95_high": -0.17883268703844385
+    }
+  ],
+  "most_confident_error_at_60_seconds": {
+    "event": "iem-cologne-major-2026",
+    "match_id": "hltv:2394978",
+    "map_id": "hltv:2394978:m2",
+    "round_id": 17,
+    "tick": 143907,
+    "ct_alive_count": 5.0,
+    "t_alive_count": 4.0,
+    "full_v1": 0.9790920234570692,
+    "y_ct_win": 0
+  }
+}

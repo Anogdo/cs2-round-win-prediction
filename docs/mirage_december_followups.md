@@ -22,6 +22,10 @@ The opening slice takes exactly one archived tick at freeze end from each of the
 
 In the tables, Δ is candidate minus reference log loss, so a negative value favors the candidate. Each 95% interval uses 2,000 paired bootstrap draws of whole matches with seed 42.
 
+## Rechecking the paper's timing result
+
+Figure 6 of Xenopoulos, Doraiswamy, and Silva's CS:GO study shows stronger forecasts later in a round. We keep the same 644 historical Mirage rounds with observations at 0, 15, 30, 45 and 60 seconds. V1 log loss falls from 0.64413 at freeze end to 0.42052 at 60 seconds. The paired difference is −0.22360 (95% CI [−0.26641, −0.17883]). The comparison applies to rounds observed at all five times. [Original paper](https://arxiv.org/html/2011.01324v2) · [Exact scores](../results/mirage_matched_timing_20261207.json)
+
 ## Training recency
 
 The recency arms multiply each round-equal fit weight by `2**(-age_days / half_life_days)`. Age is measured relative to the latest training match in that fold. Rescaling preserves total training weight, and evaluation continues to weight every round equally. Both half-life estimates have paired intervals that include zero.
@@ -103,6 +107,7 @@ From the repository root, use the locked environment and the verified [archived 
 ```sh
 uv sync --frozen --extra dev --extra ml --extra context --extra temporal
 uv run --frozen --no-sync python -m scripts.evaluate_mirage_v1_followups --out runs/mirage_v1_followups_recheck
+uv run --frozen --no-sync python -m scripts.score_mirage_course_timing --predictions runs/mirage_v1_followups_recheck/predictions.parquet --out runs/mirage_v1_followups_recheck/matched_timing.json
 uv run --frozen --no-sync python -m scripts.evaluate_mirage_singapore_swiss --out runs/mirage_swiss_recheck
 ```
 
