@@ -1,0 +1,38 @@
+{
+  "prospective_freeze_sha256": "ff4833d6e19850d222e70bff02c341213c6bebb222517a609e3a89db293013a9",
+  "reference_fit_targets_sha256": "4951f6a2706720788d6d23326d3983ef0bea0c71476d8a9a6f3c4e59e16afaaf",
+  "reference_development_dataset_sha256": "f2cbadea249c6383d2b0472fdafbf970d5e69018037acd1e7ddaf389dc02edcb",
+  "score_aliases_receipt_sha256": "cd048f6e8d1c444f4271df39b0c4ec62a05edcdfbe0a7dddd3f6364186fa8a5a",
+  "scope": "All three Singapore Swiss stages, held out for the frozen comparison.",
+  "event_complete": false,
+  "evaluation_ready": false,
+  "batches": [
+    {
+      "stage": 1,
+      "match_count": 10,
+      "round_count": 195,
+      "sample_count": 3457,
+      "recording_count": 10,
+      "dataset": "data/datasets/mirage_singapore_2026_stage1_v1",
+      "dataset_sha256": "962fe24de9d745935aee9775bafda867f6602d937e26dbda90a24d483e5a345c"
+    },
+    {
+      "stage": 2,
+      "match_count": 7,
+      "round_count": 155,
+      "sample_count": 2826,
+      "recording_count": 7,
+      "dataset": "data/datasets/mirage_singapore_2026_stage2_v1",
+      "dataset_sha256": "eb61286346a28c3ac0fd0dc78a72b6ac33f4cfc17e5784e4e9d0c60247a1f8cf"
+    },
+    {
+      "stage": 3,
+      "match_count": 17,
+      "round_count": 361,
+      "sample_count": 6557,
+      "recording_count": 17,
+      "dataset": "data/datasets/mirage_singapore_2026_stage3_v1",
+      "dataset_sha256": "fc6b18f2779753618b87039cea2f1a394b73884cb4d9de86c582d6fb14e11050"
+    }
+  ]
+}

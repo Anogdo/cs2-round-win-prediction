@@ -1,0 +1,16 @@
+{
+  "scope": "Four historical Mirage time folds, 34 held-out maps, 776 rounds and 14166 prediction ticks",
+  "reference_run": "runs/mirage_retrain_20261129",
+  "reference_sha256": {
+    "plan.json": "b156dddbc49a8168727d0ee5813ab81fa3e58f6d0837deff9ef82c91ff91c19a",
+    "splits.json": "611d7866f666d2b902189b2603f7d4aae7bb63ff99e991f126b40550730ee6a0",
+    "selection_lock.json": "077ac8ade66b917f8c0e9fbf9ede8cb0ec03e5d582e850ce661f2b1c80d1ebd4"
+  },
+  "player_nodes": "runs/mirage_player_20261129/player_nodes.parquet",
+  "player_nodes_sha256": "dbf50da194edfbd1ac40e964958848710e11caf10d21c74b3b313d0c074fb768",
+  "expected": {"matches": 34, "rounds": 776, "samples": 14166, "opening_5v5_rounds": 776},
+  "recency_half_life_days": [180, 90],
+  "rifle_categories": ["ak47", "m4", "other_rifle"],
+  "awp_category": "awp",
+  "uv_lock_sha256": "326cddee9fe11cd28596beaf0f211fbe53a09848f9b84fe38a2a6ea68cb64800"
+}

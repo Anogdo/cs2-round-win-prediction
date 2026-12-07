@@ -1,0 +1,644 @@
+{
+  "created_at_utc": "2026-12-06T22:57:04.266333+00:00",
+  "scope": "All 7 Stage 2 and 17 Stage 3 Mirage maps checked against their HLTV match pages.",
+  "map_name": "de_mirage",
+  "prospective_freeze_sha256": "ff4833d6e19850d222e70bff02c341213c6bebb222517a609e3a89db293013a9",
+  "hltv_roster_sha256": "bd3ce8334bf6e2e8c76a5f4f4e01e78ecb7ad14459d23011ba1787bb54be63e6",
+  "team_aliases": {
+    "imperial esports": "Imperial",
+    "team liquid": "Liquid",
+    "navi": "Natus Vincere",
+    "nip": "Ninjas in Pyjamas"
+  },
+  "archives": [
+    {
+      "stage": 2,
+      "match_id": "hltv:2400585",
+      "pair": "nemiga-vs-ninjas-in-pyjamas",
+      "teams": [
+        "Nemiga",
+        "Ninjas in Pyjamas"
+      ],
+      "map_index": 1,
+      "match_date": "2026-11-28",
+      "format": "BO1",
+      "url": "https://www.hltv.org/matches/2400585/nemiga-vs-ninjas-in-pyjamas-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "Nemiga": 7,
+        "Ninjas in Pyjamas": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "Nemiga vs Ninjas in Pyjamas",
+      "archive": "pgl-major-singapore-2026-stage-2-nemiga-vs-ninjas-in-pyjamas-mirage-Y1n2oIyYr_9aBQTWxtMhVB.rar",
+      "archive_size_bytes": 191955563,
+      "archive_sha256": "608d6722df54ed7b4ed189d470a4739fe10a90d81deb9c2a7cf0623f03b59209",
+      "mirage_members": [
+        "nemiga-vs-ninjas-in-pyjamas-mirage.dem"
+      ],
+      "expected_rounds": 20,
+      "single_map_bo1_entry": "nemiga-vs-ninjas-in-pyjamas-mirage.dem"
+    },
+    {
+      "stage": 2,
+      "match_id": "hltv:2400586",
+      "pair": "g2-vs-liquid",
+      "teams": [
+        "G2",
+        "Liquid"
+      ],
+      "map_index": 1,
+      "match_date": "2026-11-28",
+      "format": "BO1",
+      "url": "https://www.hltv.org/matches/2400586/g2-vs-liquid-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "G2": 13,
+        "Liquid": 8
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "G2 vs Liquid",
+      "archive": "pgl-major-singapore-2026-stage-2-g2-vs-liquid-mirage-_96RAJ6ZId6iCgvXe--MoG.rar",
+      "archive_size_bytes": 215361775,
+      "archive_sha256": "4ecb213f51a4ca2162e7f52818b218b874aced098f03e696d9dacf3e92f12eb7",
+      "mirage_members": [
+        "g2-vs-liquid-mirage.dem"
+      ],
+      "expected_rounds": 21,
+      "single_map_bo1_entry": "g2-vs-liquid-mirage.dem"
+    },
+    {
+      "stage": 2,
+      "match_id": "hltv:2400592",
+      "pair": "1win-vs-the-mongolz",
+      "teams": [
+        "1win",
+        "The MongolZ"
+      ],
+      "map_index": 1,
+      "match_date": "2026-11-28",
+      "format": "BO1",
+      "url": "https://www.hltv.org/matches/2400592/1win-vs-the-mongolz-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "1win": 13,
+        "The MongolZ": 10
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "1win vs The MongolZ",
+      "archive": "pgl-major-singapore-2026-stage-2-1win-vs-the-mongolz-mirage-pGksLoetgt7WvySv_JNqIH.rar",
+      "archive_size_bytes": 248434137,
+      "archive_sha256": "ce5d4828db65d02dbeb4befe94c551a9814c488706556e7de83c40a9db9743e5",
+      "mirage_members": [
+        "1win-vs-the-mongolz-mirage.dem"
+      ],
+      "expected_rounds": 23,
+      "single_map_bo1_entry": "1win-vs-the-mongolz-mirage.dem"
+    },
+    {
+      "stage": 2,
+      "match_id": "hltv:2400595",
+      "pair": "mibr-vs-imperial",
+      "teams": [
+        "MIBR",
+        "Imperial"
+      ],
+      "map_index": 1,
+      "match_date": "2026-11-28",
+      "format": "BO1",
+      "url": "https://www.hltv.org/matches/2400595/mibr-vs-imperial-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "MIBR": 16,
+        "Imperial": 14
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "MIBR vs Imperial",
+      "archive": "pgl-major-singapore-2026-stage-2-mibr-vs-imperial-mirage-WSa3jrg7ucub7JKKWrGY0G.rar",
+      "archive_size_bytes": 339816555,
+      "archive_sha256": "a6b2c98d4d5839df43c13f56786e4289b25e2fefa41d0cccf11446b0a2edff39",
+      "mirage_members": [
+        "mibr-vs-imperial-mirage.dem"
+      ],
+      "expected_rounds": 30,
+      "single_map_bo1_entry": "mibr-vs-imperial-mirage.dem"
+    },
+    {
+      "stage": 2,
+      "match_id": "hltv:2400600",
+      "pair": "natus-vincere-vs-liquid",
+      "teams": [
+        "Natus Vincere",
+        "Liquid"
+      ],
+      "map_index": 1,
+      "match_date": "2026-11-29",
+      "format": "BO1",
+      "url": "https://www.hltv.org/matches/2400600/natus-vincere-vs-liquid-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "Natus Vincere": 13,
+        "Liquid": 2
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "Natus Vincere vs Liquid",
+      "archive": "pgl-major-singapore-2026-stage-2-natus-vincere-vs-liquid-mirage-vmC3kUs3yk-CObxkTOQBOh.rar",
+      "archive_size_bytes": 138159160,
+      "archive_sha256": "27b3a3bd916390434df65991757c36e4f585a487b2b25b37e0b4ccbe03f951a0",
+      "mirage_members": [
+        "natus-vincere-vs-liquid-mirage.dem"
+      ],
+      "expected_rounds": 15,
+      "single_map_bo1_entry": "natus-vincere-vs-liquid-mirage.dem"
+    },
+    {
+      "stage": 2,
+      "match_id": "hltv:2400604",
+      "pair": "fut-vs-astralis",
+      "teams": [
+        "FUT",
+        "Astralis"
+      ],
+      "map_index": 2,
+      "match_date": "2026-11-29",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400604/fut-vs-astralis-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "FUT": 13,
+        "Astralis": 9
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "FUT vs Astralis",
+      "archive": "pgl-major-singapore-2026-stage-2-fut-vs-astralis-bo3-zrBW8QHoLw79XUmjaUSO3N.rar",
+      "archive_size_bytes": 440885007,
+      "archive_sha256": "c1cc2cb60471fc54b8a21023f7b1e8d59a8f3d57ea135b8cf28943544cb879f1",
+      "mirage_members": [
+        "fut-vs-astralis-m2-mirage.dem"
+      ],
+      "expected_rounds": 22
+    },
+    {
+      "stage": 2,
+      "match_id": "hltv:2400610",
+      "pair": "ninjas-in-pyjamas-vs-natus-vincere",
+      "teams": [
+        "Ninjas in Pyjamas",
+        "Natus Vincere"
+      ],
+      "map_index": 2,
+      "match_date": "2026-11-30",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400610/ninjas-in-pyjamas-vs-natus-vincere-pgl-major-singapore-2026-stage-2",
+      "expected_score": {
+        "Ninjas in Pyjamas": 13,
+        "Natus Vincere": 11
+      },
+      "event": "pgl-major-singapore-2026-stage-2",
+      "matchup": "Ninjas in Pyjamas vs Natus Vincere",
+      "archive": "pgl-major-singapore-2026-stage-2-ninjas-in-pyjamas-vs-natus-vincere-bo3-ypKE-YKj-v3-rYeyTeJDip.rar",
+      "archive_size_bytes": 652785279,
+      "archive_sha256": "c0afc6cf840eb28e9165fd7bea405e7191e6b908b432c16e9234ef8ecc433017",
+      "mirage_members": [
+        "ninjas-in-pyjamas-vs-natus-vincere-m2-mirage.dem"
+      ],
+      "expected_rounds": 24
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400756",
+      "pair": "falcons-vs-100-thieves",
+      "teams": [
+        "Falcons",
+        "100 Thieves"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-02",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400756/falcons-vs-100-thieves-pgl-major-singapore-2026",
+      "expected_score": {
+        "Falcons": 11,
+        "100 Thieves": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Falcons vs 100 Thieves",
+      "archive": "pgl-major-singapore-2026-falcons-vs-100-thieves-bo3-7RJbjS6WzbpEtSFlYIwIlD.rar",
+      "archive_size_bytes": 621080038,
+      "archive_sha256": "11e9cfb101c9ed57f1ff142684f5371dce4e2a231be974dc3a9321574e2a3196",
+      "mirage_members": [
+        "falcons-vs-100-thieves-m2-mirage.dem"
+      ],
+      "expected_rounds": 24
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400758",
+      "pair": "spirit-vs-astralis",
+      "teams": [
+        "Spirit",
+        "Astralis"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-02",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400758/spirit-vs-astralis-pgl-major-singapore-2026",
+      "expected_score": {
+        "Spirit": 13,
+        "Astralis": 11
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Spirit vs Astralis",
+      "archive": "pgl-major-singapore-2026-spirit-vs-astralis-bo3-S8_Asx-txzQi5BnCeDpRf1.rar",
+      "archive_size_bytes": 421226868,
+      "archive_sha256": "51a3dbed7397d0021f7be50d31006be3aad947ba5a7f86aa09fc8c3e5305e54c",
+      "mirage_members": [
+        "spirit-vs-astralis-m2-mirage.dem"
+      ],
+      "expected_rounds": 24
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400759",
+      "pair": "mouz-vs-fut",
+      "teams": [
+        "MOUZ",
+        "FUT"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-02",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400759/mouz-vs-fut-pgl-major-singapore-2026",
+      "expected_score": {
+        "MOUZ": 9,
+        "FUT": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "MOUZ vs FUT",
+      "archive": "pgl-major-singapore-2026-mouz-vs-fut-bo3-_WwYCiHwP8cvd5rIBZNeUW.rar",
+      "archive_size_bytes": 415323058,
+      "archive_sha256": "676a9e3cb9ad1696e53ceb2dfff0897c4bd30b32d4a3811a99de1cf72ab2595d",
+      "mirage_members": [
+        "mouz-vs-fut-m2-mirage.dem"
+      ],
+      "expected_rounds": 22
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400760",
+      "pair": "vitality-vs-g2",
+      "teams": [
+        "Vitality",
+        "G2"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-02",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400760/vitality-vs-g2-pgl-major-singapore-2026",
+      "expected_score": {
+        "Vitality": 13,
+        "G2": 5
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Vitality vs G2",
+      "archive": "pgl-major-singapore-2026-vitality-vs-g2-bo3-5GGiU6j0rla1JoCLWLsW7x.rar",
+      "archive_size_bytes": 703395431,
+      "archive_sha256": "bed80025734e5e91c78091ecbf5f1b2c21ed3c76cca8e185fa47c6714545e5f5",
+      "mirage_members": [
+        "vitality-vs-g2-esport-m1-mirage.dem"
+      ],
+      "expected_rounds": 18
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400761",
+      "pair": "legacy-vs-natus-vincere",
+      "teams": [
+        "Legacy",
+        "Natus Vincere"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-02",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400761/legacy-vs-natus-vincere-pgl-major-singapore-2026",
+      "expected_score": {
+        "Legacy": 2,
+        "Natus Vincere": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Legacy vs Natus Vincere",
+      "archive": "pgl-major-singapore-2026-legacy-vs-natus-vincere-bo3-8kApNh9y255X0pAsRXbIEQ.rar",
+      "archive_size_bytes": 446254085,
+      "archive_sha256": "b7c10b43e77ef6ae08ed0bf380677682f6f1eece10e8e9d7450999ff48c42210",
+      "mirage_members": [
+        "legacy-vs-natus-vincere-m2-mirage.dem"
+      ],
+      "expected_rounds": 15
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400765",
+      "pair": "mouz-vs-100-thieves",
+      "teams": [
+        "MOUZ",
+        "100 Thieves"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-03",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400765/mouz-vs-100-thieves-pgl-major-singapore-2026",
+      "expected_score": {
+        "MOUZ": 5,
+        "100 Thieves": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "MOUZ vs 100 Thieves",
+      "archive": "pgl-major-singapore-2026-mouz-vs-100-thieves-bo3-kw_jnE8lZCoVDwzBPFEUpQ.rar",
+      "archive_size_bytes": 626880858,
+      "archive_sha256": "4868fc3195cb0eb07b368fb8cedce8054d6157e6718e761b0db8b98e834e6e07",
+      "mirage_members": [
+        "mouz-vs-100-thieves-m2-mirage.dem"
+      ],
+      "expected_rounds": 18
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400766",
+      "pair": "fut-vs-g2",
+      "teams": [
+        "FUT",
+        "G2"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-03",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400766/fut-vs-g2-pgl-major-singapore-2026",
+      "expected_score": {
+        "FUT": 13,
+        "G2": 6
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "FUT vs G2",
+      "archive": "pgl-major-singapore-2026-fut-vs-g2-bo3-kuGJrvv9B4nM0sDJJNolWw.rar",
+      "archive_size_bytes": 351907383,
+      "archive_sha256": "19bec54f9b2ec5a4d70153b9cb3b0bed917af1d3f86858e4cfdc0c79f23a193e",
+      "mirage_members": [
+        "fut-vs-g2-m2-mirage.dem"
+      ],
+      "expected_rounds": 19
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400768",
+      "pair": "falcons-vs-1win",
+      "teams": [
+        "Falcons",
+        "1win"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-03",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400768/falcons-vs-1win-pgl-major-singapore-2026",
+      "expected_score": {
+        "Falcons": 11,
+        "1win": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Falcons vs 1win",
+      "archive": "pgl-major-singapore-2026-falcons-vs-1win-bo3-lg5knVVISuS6VJd4gQJEn8.rar",
+      "archive_size_bytes": 616068409,
+      "archive_sha256": "f25b1a663e5f67c1424e4017743f7dc0c1bdded7b04208d07bc1cbafb8f55218",
+      "mirage_members": [
+        "falcons-vs-1win-m1-mirage.dem"
+      ],
+      "expected_rounds": 24
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400770",
+      "pair": "furia-vs-natus-vincere",
+      "teams": [
+        "FURIA",
+        "Natus Vincere"
+      ],
+      "map_index": 3,
+      "match_date": "2026-12-03",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400770/furia-vs-natus-vincere-pgl-major-singapore-2026",
+      "expected_score": {
+        "FURIA": 13,
+        "Natus Vincere": 2
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "FURIA vs Natus Vincere",
+      "archive": "pgl-major-singapore-2026-furia-vs-natus-vincere-bo3-Q8BWsgKgNQ6xFN0qEx9hPp.rar",
+      "archive_size_bytes": 669614121,
+      "archive_sha256": "71b69894e5e438c3c7ed4a69d1b17aa4f5124f0038d0a246d83e2540f445ef84",
+      "mirage_members": [
+        "furia-vs-natus-vincere-m3-mirage.dem"
+      ],
+      "expected_rounds": 15
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400771",
+      "pair": "aurora-vs-ninjas-in-pyjamas",
+      "teams": [
+        "Aurora",
+        "Ninjas in Pyjamas"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-03",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400771/aurora-vs-ninjas-in-pyjamas-pgl-major-singapore-2026",
+      "expected_score": {
+        "Aurora": 9,
+        "Ninjas in Pyjamas": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Aurora vs Ninjas in Pyjamas",
+      "archive": "pgl-major-singapore-2026-aurora-vs-ninjas-in-pyjamas-bo3-gf3Tko3U73KtQ9LQ2IKzRv.rar",
+      "archive_size_bytes": 645336136,
+      "archive_sha256": "ae47df108c86a93479905d22a256c83fa59eebfa206d93feb45ae4d0c3999af1",
+      "mirage_members": [
+        "aurora-vs-ninjas-in-pyjamas-m1-mirage.dem"
+      ],
+      "expected_rounds": 22
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400773",
+      "pair": "g2-vs-legacy",
+      "teams": [
+        "G2",
+        "Legacy"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-04",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400773/g2-vs-legacy-pgl-major-singapore-2026",
+      "expected_score": {
+        "G2": 11,
+        "Legacy": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "G2 vs Legacy",
+      "archive": "pgl-major-singapore-2026-g2-vs-legacy-bo3-22mC-EQ3sbQescEHmc8x-L.rar",
+      "archive_size_bytes": 808925160,
+      "archive_sha256": "6b7b78a634f0539927f890c24455485e014cdad372d588c35d21581298dec89c",
+      "mirage_members": [
+        "g2-vs-legacy-m1-mirage.dem"
+      ],
+      "expected_rounds": 24
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400777",
+      "pair": "astralis-vs-betboom",
+      "teams": [
+        "Astralis",
+        "BETBOOM"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-04",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400777/astralis-vs-betboom-pgl-major-singapore-2026",
+      "expected_score": {
+        "Astralis": 13,
+        "BETBOOM": 2
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Astralis vs BETBOOM",
+      "archive": "pgl-major-singapore-2026-astralis-vs-betboom-bo3-oojs-2ZTwGthP63N4ZHBF3.rar",
+      "archive_size_bytes": 545648436,
+      "archive_sha256": "4e938cf41f63232d25f5522043f2bbceefb317bda46bcc1d52c46bcdc5f35748",
+      "mirage_members": [
+        "astralis-vs-betboom-m1-mirage.dem"
+      ],
+      "expected_rounds": 15
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400781",
+      "pair": "nemiga-vs-legacy",
+      "teams": [
+        "Nemiga",
+        "Legacy"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-05",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400781/nemiga-vs-legacy-pgl-major-singapore-2026",
+      "expected_score": {
+        "Nemiga": 7,
+        "Legacy": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Nemiga vs Legacy",
+      "archive": "pgl-major-singapore-2026-nemiga-vs-legacy-bo3-64E3vZ1F8I8aMRIAcK7qBW.rar",
+      "archive_size_bytes": 456956237,
+      "archive_sha256": "4b9ed2d5f9709ca972b4bcbc26c025aee7938fcec8a60648e6291358bcafccdb",
+      "mirage_members": [
+        "nemiga-vs-legacy-m1-mirage.dem"
+      ],
+      "expected_rounds": 20
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400783",
+      "pair": "natus-vincere-vs-betboom",
+      "teams": [
+        "Natus Vincere",
+        "BETBOOM"
+      ],
+      "map_index": 1,
+      "match_date": "2026-12-05",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400783/natus-vincere-vs-betboom-pgl-major-singapore-2026",
+      "expected_score": {
+        "Natus Vincere": 13,
+        "BETBOOM": 11
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Natus Vincere vs BETBOOM",
+      "archive": "pgl-major-singapore-2026-natus-vincere-vs-betboom-bo3-Imw8b5glp-8xGfqQdFRaOI.rar",
+      "archive_size_bytes": 509667809,
+      "archive_sha256": "18ca706a20f98b38dee5c492770bbc504d9db0a71de6cb89c8d55bc2087a9060",
+      "mirage_members": [
+        "natus-vincere-vs-betboom-m1-mirage.dem"
+      ],
+      "expected_rounds": 24
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400786",
+      "pair": "ninjas-in-pyjamas-vs-legacy",
+      "teams": [
+        "Ninjas in Pyjamas",
+        "Legacy"
+      ],
+      "map_index": 3,
+      "match_date": "2026-12-06",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400786/ninjas-in-pyjamas-vs-legacy-pgl-major-singapore-2026",
+      "expected_score": {
+        "Ninjas in Pyjamas": 22,
+        "Legacy": 18
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Ninjas in Pyjamas vs Legacy",
+      "archive": "pgl-major-singapore-2026-ninjas-in-pyjamas-vs-legacy-bo3-r9qmvOLbm23JbDB2v-KItu.rar",
+      "archive_size_bytes": 813646766,
+      "archive_sha256": "61cefefad25cfc98391d7ff03f46f40ab68f27c68c8e7054989cc4b7a76b6104",
+      "mirage_members": [
+        "ninjas-vs-pyjamas-vs-legacy-m3-mirage.dem"
+      ],
+      "expected_rounds": 40
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400787",
+      "pair": "natus-vincere-vs-aurora",
+      "teams": [
+        "Natus Vincere",
+        "Aurora"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-06",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400787/natus-vincere-vs-aurora-pgl-major-singapore-2026",
+      "expected_score": {
+        "Natus Vincere": 13,
+        "Aurora": 9
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "Natus Vincere vs Aurora",
+      "archive": "pgl-major-singapore-2026-natus-vincere-vs-aurora-bo3-zvuLYRxq00yVTNLieA-NrW.rar",
+      "archive_size_bytes": 452461597,
+      "archive_sha256": "378c0dcd5966097464109d003e3b7e7b86cef3a3a2d24fe5d2b9f08195cd556b",
+      "mirage_members": [
+        "natus-vincere-vs-aurora-m2-mirage.dem"
+      ],
+      "expected_rounds": 22
+    },
+    {
+      "stage": 3,
+      "match_id": "hltv:2400788",
+      "pair": "mouz-vs-spirit",
+      "teams": [
+        "MOUZ",
+        "Spirit"
+      ],
+      "map_index": 2,
+      "match_date": "2026-12-06",
+      "format": "BO3",
+      "url": "https://www.hltv.org/matches/2400788/mouz-vs-spirit-pgl-major-singapore-2026",
+      "expected_score": {
+        "MOUZ": 2,
+        "Spirit": 13
+      },
+      "event": "pgl-major-singapore-2026-stage-3",
+      "matchup": "MOUZ vs Spirit",
+      "archive": "pgl-major-singapore-2026-mouz-vs-spirit-bo3-04v8uPOKg40_8OUFUCSA4N.rar",
+      "archive_size_bytes": 602997155,
+      "archive_sha256": "18e840d5c954c2fb2c59083f5beb7e6212e678ec0dadfcbc60780acb6fe6cf72",
+      "mirage_members": [
+        "mouz-vs-spirit-m2-mirage.dem"
+      ],
+      "expected_rounds": 15
+    }
+  ]
+}

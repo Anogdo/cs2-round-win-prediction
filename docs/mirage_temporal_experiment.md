@@ -131,7 +131,7 @@ At epoch 20, the three-seed mean development loss was 0.58638 for dropout 0.10 a
 
 On November 21, 2026, the final comparison was frozen after adding Porto back to the 47-map fit. Both models used **49 maps, 1,079 rounds, and 19,460 targets**. The primary candidate is the single-snapshot Transformer with seed 42, epoch 1, and dropout 0.10. The baseline is matched logistic regression with `C=1.0`. Sensitivity fits use seeds 7 and 2026. The development-selected checkpoints at epochs 1, 2, and 7 for seeds 42, 7, and 2026 are secondary diagnostics.
 
-The evaluation will use all identity- and score-verified PGL Major Singapore 2026 Mirage maps played after the freeze. Singapore is outside fitting and development. The primary contrast is round-weighted log loss for Transformer minus logistic, with 2,000 paired bootstrap draws by match. Brier score and ROC AUC are secondary. Scoring is pending. Bucharest remains excluded. The receipt identifies the locked configuration and checkpoint hashes. [Freeze receipt](../results/mirage_singapore_freeze_20261121.json)
+The full-event evaluation covers all identity- and score-verified PGL Major Singapore 2026 Mirage maps played after the freeze. Singapore is outside fitting and development. The primary contrast is round-weighted log loss for Transformer minus logistic, with 2,000 paired bootstrap draws by match. Brier score and ROC AUC are secondary. The interim readout covers all 34 verified Mirage maps from Swiss stages 1–3. Playoffs belong to the original full-event scope. Bucharest remains held out. [Freeze receipt](../results/mirage_singapore_freeze_20261121.json) · [Swiss results](mirage_december_followups.md#singapore-swiss-stages-13)
 
 ## Follow-up reproduction
 

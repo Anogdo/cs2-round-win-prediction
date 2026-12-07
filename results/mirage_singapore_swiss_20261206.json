@@ -1,0 +1,288 @@
+{
+  "scope": "PGL Major Singapore 2026 Swiss stages 1–3 only, pre-playoffs interim readout.",
+  "full_event": false,
+  "prospective_freeze_sha256": "ff4833d6e19850d222e70bff02c341213c6bebb222517a609e3a89db293013a9",
+  "primary_model": "seed_42_epoch_1",
+  "primary_metric": "round-weighted Log Loss, Transformer minus matched logistic regression",
+  "bootstrap": {
+    "unit": "match_id",
+    "draws": 2000,
+    "seed": 42,
+    "confidence": 0.95
+  },
+  "training": {
+    "matches": 49,
+    "rounds": 1079,
+    "samples": 19460
+  },
+  "evaluation": {
+    "matches": 34,
+    "rounds": 711,
+    "samples": 12840,
+    "first_date": "2026-11-24",
+    "last_date": "2026-12-06",
+    "events": [
+      "pgl-major-singapore-2026-stage-1",
+      "pgl-major-singapore-2026-stage-2",
+      "pgl-major-singapore-2026-stage-3"
+    ]
+  },
+  "by_stage": {
+    "stage_1": {
+      "matches": 10,
+      "rounds": 195,
+      "samples": 3457,
+      "first_date": "2026-11-24",
+      "last_date": "2026-11-27",
+      "events": [
+        "pgl-major-singapore-2026-stage-1"
+      ]
+    },
+    "stage_2": {
+      "matches": 7,
+      "rounds": 155,
+      "samples": 2826,
+      "first_date": "2026-11-28",
+      "last_date": "2026-11-30",
+      "events": [
+        "pgl-major-singapore-2026-stage-2"
+      ]
+    },
+    "stage_3": {
+      "matches": 17,
+      "rounds": 361,
+      "samples": 6557,
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-06",
+      "events": [
+        "pgl-major-singapore-2026-stage-3"
+      ]
+    }
+  },
+  "scores": {
+    "swiss_all": [
+      {
+        "model": "logistic",
+        "log_loss": 0.4235214881340589,
+        "brier_score": 0.13982844868595665,
+        "roc_auc": 0.876049065885243,
+        "delta_log_loss": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      {
+        "model": "seed_42_epoch_1",
+        "log_loss": 0.42816546539785927,
+        "brier_score": 0.14107776613684278,
+        "roc_auc": 0.8732231523856231,
+        "delta_log_loss": 0.004643977263800392,
+        "ci95_low": -0.0024857969561523294,
+        "ci95_high": 0.012099563714550832
+      },
+      {
+        "model": "seed_7_epoch_1",
+        "log_loss": 0.42164533329420345,
+        "brier_score": 0.13887857202806492,
+        "roc_auc": 0.876022443594266,
+        "delta_log_loss": -0.0018761548398554262,
+        "ci95_low": -0.009449434547615196,
+        "ci95_high": 0.005221529584344888
+      },
+      {
+        "model": "seed_2026_epoch_1",
+        "log_loss": 0.43703964046418564,
+        "brier_score": 0.1437644327402885,
+        "roc_auc": 0.8711012908632504,
+        "delta_log_loss": 0.013518152330126765,
+        "ci95_low": 0.0038358940788910598,
+        "ci95_high": 0.022570693249310995
+      },
+      {
+        "model": "seed_7_epoch_2",
+        "log_loss": 0.42671164988286847,
+        "brier_score": 0.13947995573203248,
+        "roc_auc": 0.8756883338158359,
+        "delta_log_loss": 0.0031901617488095946,
+        "ci95_low": -0.0053565047298731235,
+        "ci95_high": 0.011258200985594546
+      },
+      {
+        "model": "seed_2026_epoch_7",
+        "log_loss": 0.4538931527050903,
+        "brier_score": 0.14799670334573828,
+        "roc_auc": 0.8659110020081063,
+        "delta_log_loss": 0.03037166457103141,
+        "ci95_low": 0.016610441514965706,
+        "ci95_high": 0.044685835710184
+      }
+    ],
+    "stage_1": [
+      {
+        "model": "logistic",
+        "log_loss": 0.41100698041551115,
+        "brier_score": 0.13602218491562493,
+        "roc_auc": 0.8821972605125118,
+        "delta_log_loss": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      {
+        "model": "seed_42_epoch_1",
+        "log_loss": 0.41338721617252033,
+        "brier_score": 0.1363489199103347,
+        "roc_auc": 0.8797952881068087,
+        "delta_log_loss": 0.002380235757009186,
+        "ci95_low": -0.006789003762136032,
+        "ci95_high": 0.011064254179448849
+      },
+      {
+        "model": "seed_7_epoch_1",
+        "log_loss": 0.40698147893234693,
+        "brier_score": 0.13409454649996097,
+        "roc_auc": 0.882394519569234,
+        "delta_log_loss": -0.004025501483164218,
+        "ci95_low": -0.01723830148092542,
+        "ci95_high": 0.008602080801134154
+      },
+      {
+        "model": "seed_2026_epoch_1",
+        "log_loss": 0.4176861641389326,
+        "brier_score": 0.13712193110082763,
+        "roc_auc": 0.880713342016348,
+        "delta_log_loss": 0.006679183723421467,
+        "ci95_low": -0.010436773913355943,
+        "ci95_high": 0.02353934276589986
+      },
+      {
+        "model": "seed_7_epoch_2",
+        "log_loss": 0.40942148074067525,
+        "brier_score": 0.1343808572980714,
+        "roc_auc": 0.8821758789996725,
+        "delta_log_loss": -0.0015854996748358996,
+        "ci95_low": -0.014479239146227492,
+        "ci95_high": 0.011775460143081036
+      },
+      {
+        "model": "seed_2026_epoch_7",
+        "log_loss": 0.4354325034974196,
+        "brier_score": 0.14183387755200688,
+        "roc_auc": 0.8779341099268765,
+        "delta_log_loss": 0.02442552308190843,
+        "ci95_low": 0.004128947493367065,
+        "ci95_high": 0.04583106717377315
+      }
+    ],
+    "stage_2": [
+      {
+        "model": "logistic",
+        "log_loss": 0.4554494053032521,
+        "brier_score": 0.146659618839266,
+        "roc_auc": 0.8551197551031986,
+        "delta_log_loss": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      {
+        "model": "seed_42_epoch_1",
+        "log_loss": 0.45469065403936626,
+        "brier_score": 0.14468319774292684,
+        "roc_auc": 0.8565721345157946,
+        "delta_log_loss": -0.0007587512638858596,
+        "ci95_low": -0.0177098200411167,
+        "ci95_high": 0.020739083219750248
+      },
+      {
+        "model": "seed_7_epoch_1",
+        "log_loss": 0.4555195137785591,
+        "brier_score": 0.14557991768127998,
+        "roc_auc": 0.8519129016926892,
+        "delta_log_loss": 7.010847530697362e-05,
+        "ci95_low": -0.011625604095324316,
+        "ci95_high": 0.012752621754057059
+      },
+      {
+        "model": "seed_2026_epoch_1",
+        "log_loss": 0.4678139131846219,
+        "brier_score": 0.150060179076659,
+        "roc_auc": 0.8519064706404063,
+        "delta_log_loss": 0.01236450788136978,
+        "ci95_low": -0.011364512870422177,
+        "ci95_high": 0.035788096157714167
+      },
+      {
+        "model": "seed_7_epoch_2",
+        "log_loss": 0.46653065931123167,
+        "brier_score": 0.14551856682151534,
+        "roc_auc": 0.8547681353538527,
+        "delta_log_loss": 0.011081254007979546,
+        "ci95_low": -0.003590205941581667,
+        "ci95_high": 0.02683029737343029
+      },
+      {
+        "model": "seed_2026_epoch_7",
+        "log_loss": 0.5111329202312052,
+        "brier_score": 0.1619153826967851,
+        "roc_auc": 0.835302480908353,
+        "delta_log_loss": 0.05568351492795304,
+        "ci95_low": 0.018752487386330383,
+        "ci95_high": 0.08966347514906926
+      }
+    ],
+    "stage_3": [
+      {
+        "model": "logistic",
+        "log_loss": 0.41657273977918857,
+        "brier_score": 0.13895141284510273,
+        "roc_auc": 0.880602834826757,
+        "delta_log_loss": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      {
+        "model": "seed_42_epoch_1",
+        "log_loss": 0.4247592447870768,
+        "brier_score": 0.14208409055575147,
+        "roc_auc": 0.8757344412778417,
+        "delta_log_loss": 0.0081865050078882,
+        "ci95_low": -0.0019385342365185784,
+        "ci95_high": 0.018660880870356396
+      },
+      {
+        "model": "seed_7_epoch_1",
+        "log_loss": 0.41502193613488747,
+        "brier_score": 0.1385854318666575,
+        "roc_auc": 0.8818019177001342,
+        "delta_log_loss": -0.001550803644301102,
+        "ci95_low": -0.014322586851318675,
+        "ci95_high": 0.00982628332419923
+      },
+      {
+        "model": "seed_2026_epoch_1",
+        "log_loss": 0.4342804039316559,
+        "brier_score": 0.1446493278581761,
+        "roc_auc": 0.8730491409154864,
+        "delta_log_loss": 0.01770766415246733,
+        "ci95_low": 0.004655462051564556,
+        "ci95_high": 0.030253651227744285
+      },
+      {
+        "model": "seed_7_epoch_2",
+        "log_loss": 0.41895441032976966,
+        "brier_score": 0.13964156092802296,
+        "roc_auc": 0.8799485509260077,
+        "delta_log_loss": 0.002381670550581083,
+        "ci95_low": -0.011190021828763616,
+        "ci95_high": 0.015135372518801737
+      },
+      {
+        "model": "seed_2026_epoch_7",
+        "log_loss": 0.43928834004289635,
+        "brier_score": 0.14534948930242905,
+        "roc_auc": 0.8720276994351137,
+        "delta_log_loss": 0.02271560026370778,
+        "ci95_low": 0.0014253810626119014,
+        "ci95_high": 0.04218840675089004
+      }
+    ]
+  }
+}

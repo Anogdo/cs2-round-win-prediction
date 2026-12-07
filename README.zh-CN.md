@@ -2,8 +2,7 @@
 
 本项目用职业 CS2 Mirage 录像预测 CT 回合胜率，重点是在同一训练集上比较传统模型和 Transformer。
 
-[11 月 29 日进度](results/mirage_progress_20261129.md)记录了滚动重训、分组模型和选手级模型的比较。
-课程材料见[展示](poster/README.md)和[报告](report/README.md)。
+近期加权、特征消融、装备总价拆分、武器构成和新加坡瑞士轮评估见[十二月实验记录](docs/mirage_december_followups.md)。滚动重训、分组模型和选手级模型见 [11 月 29 日进度](results/mirage_progress_20261129.md)。课程材料见[展示](poster/README.md)和[报告](report/README.md)。
 
 用相同的 34 场训练数据，在已观察的 50 场比赛上，逻辑回归、单快照 Transformer、最多 8 快照的
 Transformer 和归档 XGBoost 的 log loss 分别为 **0.4322、0.4348、0.4386、0.4435**。
@@ -11,9 +10,16 @@ Transformer 和归档 XGBoost 的 log loss 分别为 **0.4322、0.4348、0.4386�
 [34 场同数据对照](docs/mirage_temporal_experiment.md#follow-up-identical-34-map-training-set-november-21-2026)
 
 后续实验已完成 200 轮训练、16／24／32 场训练规模对比、47 场扩充和 dropout 消融。
-长训练出现过拟合。面向新加坡 Major 的独立评估已冻结，两个模型都使用 **49 场（1,079 个回合、19,460 个时点）**训练。
-主比较采用 seed 42、第 1 轮、dropout 0.10 的单快照 Transformer 和配对逻辑回归。第一阶段已核验 10 场 Mirage，待补齐其余赛段后进行整届评分。
-[结果与曲线](results/README.md) · [冻结规则](docs/mirage_temporal_experiment.md#frozen-singapore-evaluation) · [第一阶段入库](results/mirage_progress_20261129.md#singapore-stage-1)
+长训练出现过拟合。扩充训练和各轮次评分见[结果与曲线](results/README.md)。
+
+## 十二月评估结果
+
+| 评估数据 | 样本范围 | 主要结果 |
+| --- | --- | --- |
+| 四个历史时间折的留出数据 | 34 张 Mirage、776 回合、14,166 个时点 | 去掉装备后，V1 的 log loss 增幅最大（+0.05274）。只留装备总价已达到整组装备的点估计表现。近期加权、存活人数差与时间的交互、在总价基础上加入步枪和 AWP 人数差的配对区间均跨零。 |
+| 新加坡 Major 瑞士轮 Stage 1–3 | 另一批 34 张 Mirage、711 回合、12,840 个时点 | 赛前冻结的逻辑回归和单快照 Transformer 的 log loss 分别为 0.42352 和 0.42817。差值为 +0.00464，95% 配对区间为 [−0.00249, +0.01210]。 |
+
+新加坡的两个模型都使用赛前 49 张图训练，权重和评分规则在 11 月 21 日冻结。已公布的是瑞士轮阶段性结果，原定全赛事评估还包含淘汰赛。[完整结果与复现步骤](docs/mirage_december_followups.md) · [赛前冻结规则](docs/mirage_temporal_experiment.md#frozen-singapore-evaluation)
 
 此前的分段回合审计、人数/时间/下包分组、比赛聚类区间、V1/V2 与 RTX CUDA 对照见
 [Mirage 审计及模型对照](docs/phase2_mirage_audit_20261117.md)。50 场已经观察过，只能作为探索集；

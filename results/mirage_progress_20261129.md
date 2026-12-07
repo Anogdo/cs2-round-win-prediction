@@ -25,7 +25,9 @@ Use the pinned project environment and [archived inputs](../data/README.md#archi
 
 ## Singapore Stage 1
 
-The first intake batch has **10 verified Mirage maps, 195 rounds, and 3,457 prediction ticks**. The [intake manifest](../configs/mirage_singapore_stage1_20261129.json) records the source match identities, expected scores, and replay archive checksums. The [November 21 freeze](mirage_singapore_freeze_20261121.json) covers the 49-map logistic regression and single-snapshot Transformer comparison across the full Major. The remaining stages are pending intake before full-event scoring. Bucharest remains held out.
+At the November 29 checkpoint, the first intake batch had **10 verified Mirage maps, 195 rounds, and 3,457 prediction ticks**. The [intake manifest](../configs/mirage_singapore_stage1_20261129.json) records the source match identities, expected scores, and replay archive checksums. The [November 21 freeze](mirage_singapore_freeze_20261121.json) covers the 49-map logistic regression and single-snapshot Transformer comparison across the full Major. Bucharest remains held out.
+
+The December update adds [interim scoring on all three Swiss stages](../docs/mirage_december_followups.md#singapore-swiss-stages-13).
 
 ## Course materials
 

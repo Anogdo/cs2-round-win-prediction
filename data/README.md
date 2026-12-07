@@ -45,6 +45,12 @@ The temporal comparison uses the original datasets in `data/datasets/mirage_expa
 
 The follow-ups also use the 10-map Bounty and Esports World Cup dataset in `data/datasets/mirage_validation_more_v1/`. The expansion importer verifies the supplemental Rotterdam and Astana archives listed in the roster before building the 47-map development fit and 49-map final fit. Exact repeats of the follow-up comparisons require the archived datasets and the verified receipts from earlier runs. Singapore is reserved for scoring the frozen candidates. [Historical development sources and import](../docs/mirage_historical_validation_20261118.md) · [Expansion roster](../configs/mirage_train_expansion_20261121.json) · [Follow-up reproduction](../docs/mirage_temporal_experiment.md#follow-up-reproduction)
 
+## December archived inputs
+
+The historical V1 evaluator restores the four time folds described above and checks the original `runs/mirage_retrain_20261129/` plan, split receipt, selection lock, fit targets and prediction indices. Its weapon counts use the archived `runs/mirage_player_20261129/player_nodes.parquet` and verify the sample IDs and team sizes against V1. The historical evaluation has 34 maps and 776 rounds. [Pinned inputs](../configs/mirage_v1_followups_20261207.json) · [Reproduction](../docs/mirage_december_followups.md#reproduction)
+
+The Singapore interim scorer requires the original three `data/datasets/mirage_singapore_2026_stage{1,2,3}_v1/` directories with their processed recording sources, the frozen `models/mirage_train_expansion_20261121/` artifacts, and the earlier fit and development provenance in the temporal data guide above. The Swiss cohort has 34 maps and 711 rounds. The manifests record match pages, archive digests and expected Mirage scores. [Stage 1 sources](../configs/mirage_singapore_stage1_20261129.json) · [Stage 2–3 sources](../configs/mirage_singapore_stage23_20261206.json) · [Verified dataset digests](../configs/mirage_singapore_swiss_20261206.json)
+
 ## Generated files
 
 - `data/processed/` holds validated Parquet files for rounds, players and sampled player states, plus source metadata.

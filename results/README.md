@@ -1,5 +1,14 @@
 # Results
 
+## December evaluations
+
+| Cohort | Coverage | Evidence |
+| --- | --- | --- |
+| Historical out-of-fold Mirage | 34 maps, 776 rounds and 14,166 ticks. The 0 s analysis uses one 5v5 opening from each round. | [Recency weighting, feature ablations, equipment split and weapon counts](../docs/mirage_december_followups.md#historical-design) · [Compact scores](mirage_v1_followups_20261207.json) |
+| Singapore Major Swiss stages 1–3 | A separate 34 maps, 711 rounds and 12,840 ticks, scored with the November 21 freeze. | [Interim evaluation](../docs/mirage_december_followups.md#singapore-swiss-stages-13) · [Stage and checkpoint scores](mirage_singapore_swiss_20261206.json) |
+
+The [presentation page](../poster/README.md#december-supplements) links the December figures and the Swiss summary slide.
+
 ## November 29 model comparisons
 
 The three follow-up experiments cover rolling retraining, grouped attention, and player-level inputs. In the 34-map historical outer folds for the player-level comparison, the V1 small MLP scored 0.44374 and V1 logistic regression scored 0.44625. The 95% paired log-loss interval for their difference includes zero. [Model comparisons and Singapore Stage 1 intake](mirage_progress_20261129.md)
@@ -14,7 +23,7 @@ The matched 34-map fit produced retrospective log losses of **0.4322** for logis
 | Training set size | On the 10-map historical development set, the 16-to-32-map comparison showed no consistent improvement in the Transformer gap to logistic regression. [Results](../docs/mirage_temporal_experiment.md#training-set-size-and-event-expansion) · [Learning curves](figures/mirage-training-size.png) |
 | Training expansion | Both models improved on the same 10 development maps when trained with the 15 additional Rotterdam and Astana maps. The difference between models varied with seed. [Results](../docs/mirage_temporal_experiment.md#training-set-size-and-event-expansion) |
 | Dropout | Dropout 0.20 reduced late overfitting and missed the event-level adoption rule. [Results](../docs/mirage_temporal_experiment.md#dropout-ablation) · [Learning curves](figures/mirage-dropout.png) |
-| Singapore Major | Candidate weights and scoring rules are frozen for the 49-map fit. Prospective scoring is pending. [Evaluation design](../docs/mirage_temporal_experiment.md#frozen-singapore-evaluation) · [Freeze receipt](mirage_singapore_freeze_20261121.json) |
+| Singapore Major | The 49-map frozen fits have been scored on Swiss stages 1–3. The complete event scope also includes playoffs. [Swiss scores](mirage_singapore_swiss_20261206.json) · [Freeze receipt](mirage_singapore_freeze_20261121.json) |
 
 The [machine-readable follow-up results](mirage_followup_20261121.json) include data counts, scores, paired intervals, and checksums of the archived reports.
 

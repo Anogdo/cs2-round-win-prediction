@@ -1,0 +1,411 @@
+{
+  "scope": "Historical out-of-fold Mirage evaluation",
+  "evaluation": {
+    "all_ticks": {
+      "matches": 34,
+      "rounds": 776,
+      "samples": 14166,
+      "first_date": "2026-05-09",
+      "last_date": "2026-09-06",
+      "events": [
+        "blast-bounty-2026-season-2-finals",
+        "blast-open-porto-2026",
+        "esports-world-cup-2026",
+        "iem-atlanta-2026",
+        "iem-cologne-major-2026",
+        "pgl-astana-2026"
+      ]
+    },
+    "opening_0s": {
+      "matches": 34,
+      "rounds": 776,
+      "samples": 776,
+      "first_date": "2026-05-09",
+      "last_date": "2026-09-06",
+      "events": [
+        "blast-bounty-2026-season-2-finals",
+        "blast-open-porto-2026",
+        "esports-world-cup-2026",
+        "iem-atlanta-2026",
+        "iem-cologne-major-2026",
+        "pgl-astana-2026"
+      ]
+    }
+  },
+  "folds": {
+    "may": {
+      "fit_maps": 25,
+      "evaluation_maps": 8,
+      "evaluation_rounds": 185,
+      "evaluation_ticks": 3346
+    },
+    "cologne": {
+      "fit_maps": 33,
+      "evaluation_maps": 14,
+      "evaluation_rounds": 333,
+      "evaluation_ticks": 6087
+    },
+    "bounty_ewc": {
+      "fit_maps": 47,
+      "evaluation_maps": 10,
+      "evaluation_rounds": 214,
+      "evaluation_ticks": 3945
+    },
+    "porto": {
+      "fit_maps": 57,
+      "evaluation_maps": 2,
+      "evaluation_rounds": 44,
+      "evaluation_ticks": 788
+    }
+  },
+  "bootstrap": {
+    "unit": "match_id",
+    "draws": 2000,
+    "seed": 42,
+    "confidence": 0.95
+  },
+  "player_alignment": {
+    "targets": 23405,
+    "living_players": 187535
+  },
+  "comparison_metric": "Candidate minus reference log loss. Negative favors candidate.",
+  "scores": [
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "full_v1",
+      "features": 47,
+      "log_loss": 0.44625432371418666,
+      "brier_score": 0.1504873636575615,
+      "accuracy_at_0_5": 0.7649482248750972
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "without_health",
+      "features": 44,
+      "log_loss": 0.45015602842631347,
+      "brier_score": 0.15202777292713124,
+      "accuracy_at_0_5": 0.7602301532550957
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "without_equipment",
+      "features": 20,
+      "log_loss": 0.4989954742054462,
+      "brier_score": 0.17045076014958474,
+      "accuracy_at_0_5": 0.7308085432259671
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "without_position",
+      "features": 37,
+      "log_loss": 0.4518173341954279,
+      "brier_score": 0.15220508909707867,
+      "accuracy_at_0_5": 0.7611847808307742
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "with_time_interaction",
+      "features": 48,
+      "log_loss": 0.44613310308692744,
+      "brier_score": 0.15048847398261445,
+      "accuracy_at_0_5": 0.7651372515052688
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "equipment_value_only",
+      "features": 23,
+      "log_loss": 0.44605261466846247,
+      "brier_score": 0.14978849397659097,
+      "accuracy_at_0_5": 0.7650198700948682
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "other_equipment_only",
+      "features": 44,
+      "log_loss": 0.4483805317866658,
+      "brier_score": 0.15134132894303642,
+      "accuracy_at_0_5": 0.7629605587762353
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "equipment_value_plus_weapons",
+      "features": 25,
+      "log_loss": 0.4479853894914515,
+      "brier_score": 0.1509536021386275,
+      "accuracy_at_0_5": 0.7598140844707473
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "half_life_180d",
+      "features": 47,
+      "log_loss": 0.4463391704023006,
+      "brier_score": 0.1505104976316399,
+      "accuracy_at_0_5": 0.7650850991623884
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "model": "half_life_90d",
+      "features": 47,
+      "log_loss": 0.44660675712373915,
+      "brier_score": 0.15060917059332746,
+      "accuracy_at_0_5": 0.7642550347032305
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "model": "without_equipment",
+      "features": 20,
+      "log_loss": 0.6771241609911673,
+      "brier_score": 0.24206637193964026,
+      "accuracy_at_0_5": 0.5773195876288659
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "model": "equipment_value_only",
+      "features": 23,
+      "log_loss": 0.6049249397500045,
+      "brier_score": 0.21098340135989577,
+      "accuracy_at_0_5": 0.6404639175257731
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "model": "other_equipment_only",
+      "features": 44,
+      "log_loss": 0.6160581792774358,
+      "brier_score": 0.21634454345032605,
+      "accuracy_at_0_5": 0.6365979381443299
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "model": "equipment_value_plus_weapons",
+      "features": 25,
+      "log_loss": 0.607239297265928,
+      "brier_score": 0.21258661036687346,
+      "accuracy_at_0_5": 0.6353092783505154
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "model": "full_v1",
+      "features": 47,
+      "log_loss": 0.6151959150591295,
+      "brier_score": 0.21588595254468043,
+      "accuracy_at_0_5": 0.6301546391752577
+    }
+  ],
+  "contrasts": [
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "all_equipment",
+      "candidate": "full_v1",
+      "reference": "without_equipment",
+      "delta_log_loss": -0.05274115049125955,
+      "ci95_low": -0.07037017290284549,
+      "ci95_high": -0.036326903204641894
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "value_only",
+      "candidate": "equipment_value_only",
+      "reference": "without_equipment",
+      "delta_log_loss": -0.052942859536983744,
+      "ci95_low": -0.07065408184647236,
+      "ci95_high": -0.0356736229740915
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "other_only",
+      "candidate": "other_equipment_only",
+      "reference": "without_equipment",
+      "delta_log_loss": -0.050614942418780395,
+      "ci95_low": -0.06675003642773361,
+      "ci95_high": -0.03475466381157105
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "other_given_value",
+      "candidate": "full_v1",
+      "reference": "equipment_value_only",
+      "delta_log_loss": 0.00020170904572419657,
+      "ci95_low": -0.006960357969716308,
+      "ci95_high": 0.0070508478615291205
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "value_given_other",
+      "candidate": "full_v1",
+      "reference": "other_equipment_only",
+      "delta_log_loss": -0.002126208072479152,
+      "ci95_low": -0.005942375906485662,
+      "ci95_high": 0.0018482767926781833
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "value_only_vs_other_only",
+      "candidate": "equipment_value_only",
+      "reference": "other_equipment_only",
+      "delta_log_loss": -0.0023279171182033487,
+      "ci95_low": -0.011464719890418059,
+      "ci95_high": 0.007514171438378058
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "weapon_composition",
+      "candidate": "equipment_value_plus_weapons",
+      "reference": "equipment_value_only",
+      "delta_log_loss": 0.0019327748229890362,
+      "ci95_low": -0.0016473649236777687,
+      "ci95_high": 0.005652247837240332
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "without_health",
+      "candidate": "without_health",
+      "reference": "full_v1",
+      "delta_log_loss": 0.003901704712126808,
+      "ci95_low": 3.467332361425242e-05,
+      "ci95_high": 0.007691059530020743
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "without_equipment",
+      "candidate": "without_equipment",
+      "reference": "full_v1",
+      "delta_log_loss": 0.05274115049125955,
+      "ci95_low": 0.03632690320464189,
+      "ci95_high": 0.07037017290284549
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "without_position",
+      "candidate": "without_position",
+      "reference": "full_v1",
+      "delta_log_loss": 0.005563010481241248,
+      "ci95_low": 0.001619394673259404,
+      "ci95_high": 0.009506706476362016
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "with_time_interaction",
+      "candidate": "with_time_interaction",
+      "reference": "full_v1",
+      "delta_log_loss": -0.000121220627259222,
+      "ci95_low": -0.0005012234618148315,
+      "ci95_high": 0.0002729899981212117
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "half_life_180d",
+      "candidate": "half_life_180d",
+      "reference": "full_v1",
+      "delta_log_loss": 8.484668811392648e-05,
+      "ci95_low": -0.0006286614516627945,
+      "ci95_high": 0.0007103822086490684
+    },
+    {
+      "cohort": "rolling",
+      "scope": "all_ticks",
+      "comparison": "half_life_90d",
+      "candidate": "half_life_90d",
+      "reference": "full_v1",
+      "delta_log_loss": 0.00035243340955248836,
+      "ci95_low": -0.0010675316229522961,
+      "ci95_high": 0.001598268357872548
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "all_equipment",
+      "candidate": "full_v1",
+      "reference": "without_equipment",
+      "delta_log_loss": -0.06192824593203783,
+      "ci95_low": -0.08745715681924215,
+      "ci95_high": -0.037148984952877266
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "value_only",
+      "candidate": "equipment_value_only",
+      "reference": "without_equipment",
+      "delta_log_loss": -0.07219922124116285,
+      "ci95_low": -0.09898968817814863,
+      "ci95_high": -0.04476530343616034
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "other_only",
+      "candidate": "other_equipment_only",
+      "reference": "without_equipment",
+      "delta_log_loss": -0.061065981713731565,
+      "ci95_low": -0.08483238970057877,
+      "ci95_high": -0.0373887306899303
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "other_given_value",
+      "candidate": "full_v1",
+      "reference": "equipment_value_only",
+      "delta_log_loss": 0.010270975309125019,
+      "ci95_low": -0.00258532182018196,
+      "ci95_high": 0.02229426819377408
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "value_given_other",
+      "candidate": "full_v1",
+      "reference": "other_equipment_only",
+      "delta_log_loss": -0.0008622642183062634,
+      "ci95_low": -0.006857186007868665,
+      "ci95_high": 0.005276344277586657
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "value_only_vs_other_only",
+      "candidate": "equipment_value_only",
+      "reference": "other_equipment_only",
+      "delta_log_loss": -0.011133239527431282,
+      "ci95_low": -0.027046803149189818,
+      "ci95_high": 0.005563005045279066
+    },
+    {
+      "cohort": "rolling",
+      "scope": "opening_0s",
+      "comparison": "weapon_composition",
+      "candidate": "equipment_value_plus_weapons",
+      "reference": "equipment_value_only",
+      "delta_log_loss": 0.0023143575159234597,
+      "ci95_low": -0.0030106681085117076,
+      "ci95_high": 0.008207078050772091
+    }
+  ]
+}
