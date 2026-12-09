@@ -2,9 +2,14 @@
 
 A Columbia University STAT UN3108 study of Counter-Terrorist (CT) round-win probabilities in professional Counter-Strike 2. It revisits the probability-estimation step of Xenopoulos, Doraiswamy, and Silva's CS:GO player-action study. [Original paper](https://arxiv.org/html/2011.01324v2) · [中文说明](README.zh-CN.md)
 
+## Course deliverables
+
+- [December 8 presentation PDF](poster/mirage_columbia_presentation.pdf) · [Editable PowerPoint with speaker notes](poster/mirage_columbia_presentation.pptx)
+- [Two-page project report](report/group_mirage_2page_report.pdf) · [Results and figures](results/README.md)
+
 ## Live demo
 
-Download the replay HTML and open it in a browser. It starts at 115 seconds in a held-out FaZe vs The MongolZ round. Advance one snapshot at a time, then reveal the observed defuse. [Offline replay](poster/mirage_replay.html) · [Static fallback](poster/mirage_replay_fallback.pdf)
+Download the live prediction HTML and open it in a browser. It starts at 115 seconds in a held-out FaZe vs The MongolZ round. Select **Run team model** to compute the defender win probability from the recorded snapshot, then advance in five-second steps. The forecast comparison replay shows all three archived model predictions. [Live team-model demo](poster/mirage_live_prediction.html) · [Forecast comparison replay](poster/mirage_replay.html) · [Static fallback](poster/mirage_replay_fallback.pdf)
 
 ## Chosen result
 
@@ -21,7 +26,7 @@ Figure 6 of the original paper shows forecasts improving later in rounds. To che
 
 ## Re-implementation details
 
-Awpy samples each replay every five seconds. The V1 logistic baseline uses 47 contemporaneous features. Matched neural comparisons include a small MLP and Transformers. Historical fits train on earlier events and score held-out matches with round-equal log loss. Singapore Swiss stages 1–3 use two models frozen before the event. [Methodology and split details](docs/mirage_december_followups.md)
+Awpy, Polars, and PyArrow convert replays to five-second snapshots. The scikit-learn logistic baseline uses 47 contemporaneous features. The PyTorch comparisons test a small MLP and Transformers under matched splits. Historical fits train on earlier events and score held-out matches. Singapore Swiss stages 1–3 use two models frozen before the event. Round-weighted log loss is the primary metric, with Brier score and ROC AUC also reported for the frozen comparison. [Methodology and split details](docs/mirage_december_followups.md) · [Replay sources](data/README.md)
 
 ## Reproduction
 
@@ -31,13 +36,15 @@ Use Python 3.11+ and the locked environment. The public fixture is a CPU check. 
 uv sync --frozen --extra dev --extra ml --extra context
 uv run --frozen python scripts/download_sample.py
 uv run --frozen cs2-parse --demo data/raw/match.dem --source docs/demo_source.json --out data/processed/match --interval 5
+uv run --frozen cs2-validate --input data/processed/match
 uv run --frozen cs2-build-dataset --manifest configs/phase2.json --out data/datasets/sample_v1
 uv run --frozen cs2-train --dataset data/datasets/sample_v1 --out models/sample_v1 --smoke-test
+uv run --frozen cs2-predict --model models/sample_v1/model.json --features data/datasets/sample_v1/features.parquet --out models/sample_v1/predicted_all.parquet
 uv run --frozen python -m pytest -q
 uv run --frozen ruff check code/src scripts tests
 ```
 
-The fixture should produce 18 rounds and 295 prediction ticks. Install the `temporal` extra on a platform supported by the lock for the archived studies. Historical V1 scoring uses CPU. The frozen Swiss scorer uses the recorded NVIDIA CUDA environment. [Archived inputs](data/README.md#december-archived-inputs) · [Full experiment commands](docs/mirage_december_followups.md#reproduction)
+The fixture download is 347 MB. It should produce 18 rounds and 295 prediction ticks, a JSON model, and a Parquet file of win probabilities. Run with fresh output paths. Install the `temporal` extra on Windows or Linux with a compatible NVIDIA CUDA driver for the archived Transformer studies. Historical V1 scoring uses CPU. The frozen Swiss scorer uses the recorded CUDA environment. [Archived inputs](data/README.md#december-archived-inputs) · [Full experiment commands](docs/mirage_december_followups.md#reproduction)
 
 ## Results and insights
 
@@ -60,3 +67,5 @@ Equipment value is a compact predictor on the historical holdout. Extra weapon c
 ## Acknowledgements
 
 Prepared for Applied Deep Learning and AI at Columbia University. OpenAI Codex assisted with implementation, verification and documentation. [Contribution history](https://github.com/Anogdo/cs2-round-win-prediction/commits/main/)
+
+The MIT License covers the original project software and its accompanying documentation. Third-party assets, including the replay data and the map overview, are attributed where used. [License](LICENSE) · [Data sources](docs/DATA_SOURCES.md) · [Demo credits](poster/README.md#demos)

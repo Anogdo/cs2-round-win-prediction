@@ -1,12 +1,15 @@
 # Presentation
 
-## Current presentation draft
+## December 8 presentation
 
-- [Editable PowerPoint](mirage_class_presentation.pptx) and [eight-slide PDF](mirage_class_presentation.pdf)
-- [Offline round demo](mirage_replay.html) and [static PDF fallback](mirage_replay_fallback.pdf)
-- [Speaker script](mirage_speaker_script.md) and [results appendix](../report/mirage_results_appendix.pdf)
+Haonan Gong presented the Mirage round-win study for STAT UN3108 at Columbia University. [Nine-slide PDF](mirage_columbia_presentation.pdf) · [Editable PowerPoint with speaker notes](mirage_columbia_presentation.pptx)
 
-Open the offline demo as a local HTML file. It starts 115 seconds after freeze time. Use the speaker script to reveal the next forecasts and the round outcome. The timed rehearsal runs about 9 minutes.
+## Demos
+
+Download the HTML files and open them locally in a browser. Both start at 115 seconds in round 9 of the held-out FaZe vs The MongolZ match.
+
+- The team-model demo computes the logistic prediction in the browser for each selected snapshot. The embedded Mirage radar is credited to Valve in the demo. [Live team-model demo](mirage_live_prediction.html)
+- The forecast replay compares the three archived predictions and reveals the round outcome. [Forecast comparison replay](mirage_replay.html) · [Static PDF fallback](mirage_replay_fallback.pdf)
 
 ## December supplements
 
@@ -15,8 +18,6 @@ Open the offline demo as a local HTML file. It starts 115 seconds after freeze t
 - [Historical equipment-value split table](../results/figures/mirage-v1-equipment-split.png)
 - [Historical rifle and AWP comparison table](../docs/mirage_december_followups.md#rifle-and-awp-composition)
 
-## Final presentation requirements
+## November rehearsal materials
 
-Place the final presentation PDF here for the scheduled presentation day. The class allows a poster or slides for a 10-minute presentation.
-
-Include the project title, authors and affiliations, motivation, methodology, results, conclusions, and references. The [results page](../results/README.md) has the measured comparisons and the [main README](../README.md#live-demo) explains how to open the offline replay.
+[Rehearsal slides (PDF)](mirage_class_presentation.pdf) · [Rehearsal PowerPoint](mirage_class_presentation.pptx) · [Rehearsal script](mirage_speaker_script.md)

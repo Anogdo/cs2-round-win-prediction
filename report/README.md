@@ -1,11 +1,9 @@
 # Project summary report
 
-## Current report draft
+## Final report
 
-The [report PDF](group_mirage_2page_report.pdf) has two body pages and one page of figures and references. The [editable HTML](group_mirage_2page_report.html) is available for the final author names, affiliations, and group ID. The [results appendix](mirage_results_appendix.pdf) gives the splits, model specifications, and paired comparisons.
+Haonan Gong, Columbia University. The two-page summary covers the paper's timing result, the Mirage reimplementation and equipment ablations, and the interim Singapore Swiss evaluation. [Two-page report PDF](group_mirage_2page_report.pdf)
 
-## Final report requirements
+## Supporting material
 
-Place the final PDF here using the course filename pattern `group_topic_2page_report.pdf`. The written instructions allow two pages of text, with images and references excluded, and recommend the IEEE two-column format.
-
-Cover the study target, methods, results in relation to the cited work, limitations, reflections, and references. The same PDF is due on Gradescope.
+The November appendix documents the earlier historical splits, model specifications, and paired comparisons. The December notes provide the latest evaluation details and reproduction commands. [November results appendix](mirage_results_appendix.pdf) · [November report draft (HTML)](mirage_november_report_draft.html) · [December analysis](../docs/mirage_december_followups.md)

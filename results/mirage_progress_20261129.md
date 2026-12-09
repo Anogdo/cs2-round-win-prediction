@@ -31,4 +31,4 @@ The December update adds [interim scoring on all three Swiss stages](../docs/mir
 
 ## Course materials
 
-The [presentation](../poster/README.md) includes the deck, an offline demo of the verified forecasts, and the speaker script. The [report and appendix](../report/README.md) cover the study design, results, and limitations. Formal author details and the group ID are pending.
+The December presentation and two-page report are available alongside the replay and November appendix. [Presentation](../poster/README.md) · [Report](../report/README.md)

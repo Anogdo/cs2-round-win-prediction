@@ -4,7 +4,9 @@
 
 复现目标是 Xenopoulos、Doraiswamy 和 Silva 的图 6。用四个历史时间折里的同一批 644 个回合比较开局到 60 秒，V1 的 log loss 从 **0.644** 降到 **0.421**，60 秒减开局的 95% 比赛配对区间为 **[−0.266, −0.179]**。图 7 的装备价值发现也启发了后续消融。[原论文](https://arxiv.org/html/2011.01324v2) · [五个时点的完整结果](results/mirage_matched_timing_20261207.json)
 
-近期加权、特征消融、装备总价拆分、武器构成和新加坡瑞士轮评估见[十二月实验记录](docs/mirage_december_followups.md)。滚动重训、分组模型和选手级模型见 [11 月 29 日进度](results/mirage_progress_20261129.md)。课程材料见[展示](poster/README.md)和[报告](report/README.md)。
+**课程交付**：[12 月 8 日演示 PDF](poster/mirage_columbia_presentation.pdf) · [带讲者备注的 PowerPoint](poster/mirage_columbia_presentation.pptx) · [两页项目报告](report/group_mirage_2page_report.pdf) · [浏览器演示](poster/README.md#demos)
+
+近期加权、特征消融、装备总价拆分、武器构成和新加坡瑞士轮评估见[十二月实验记录](docs/mirage_december_followups.md)。滚动重训、分组模型和选手级模型见 [11 月 29 日进度](results/mirage_progress_20261129.md)。
 
 用相同的 34 场训练数据，在已观察的 50 场比赛上，逻辑回归、单快照 Transformer、最多 8 快照的
 Transformer 和归档 XGBoost 的 log loss 分别为 **0.4322、0.4348、0.4386、0.4435**。
