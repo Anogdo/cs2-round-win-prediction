@@ -19,7 +19,7 @@ The historical estimates combine four held-out folds. Checkpoint steps come from
 | Player-level pooled MLP | 0.44682 | 0.43000 |
 | Player-level Transformer | 0.45206 | 0.43475 |
 
-The V1 small MLP had the lowest point estimate in both cohorts. Its paired difference from logistic regression was −0.00252 (95% CI [−0.01065, 0.00539]) on the historical outer folds and −0.00120 (95% CI [−0.00475, 0.00262]) in the retrospective check. Logistic regression remains the baseline. The [results appendix](../report/mirage_results_appendix.pdf) includes the fixed-step comparisons, coordinate ablation, learning curves, and event-level results.
+The V1 small MLP had the lowest point estimate in both cohorts. Its paired difference from logistic regression was −0.00252 (95% CI [−0.01065, 0.00539]) on the historical outer folds and −0.00120 (95% CI [−0.00475, 0.00262]) in the retrospective check. Logistic regression remains the baseline. The [results appendix](../report/archive/mirage_results_appendix.pdf) includes the fixed-step comparisons, coordinate ablation, learning curves, and event-level results.
 
 Use the pinned project environment and [archived inputs](../data/README.md#archived-temporal-inputs) when reproducing the runs. The project checks passed with 155 pytest tests and a clean Ruff check.
 

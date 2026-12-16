@@ -1,32 +1,102 @@
 # What Predicts a Mirage Round Win?
 
-A Columbia University STAT UN3108 study of Counter-Terrorist (CT) round-win probabilities in professional Counter-Strike 2. It revisits the probability-estimation step of Xenopoulos, Doraiswamy, and Silva's CS:GO player-action study. [Original paper](https://arxiv.org/html/2011.01324v2) · [中文说明](README.zh-CN.md)
+Haonan Gong · Columbia University, STAT UN3108 Applied Deep Learning and AI, Fall 2026 · [中文说明](README.zh-CN.md)
 
-## Course deliverables
+We estimate the probability that the defending side (CT) wins a round in professional Counter-Strike 2 on Mirage. We then ask which state features contribute most at a common forecast tick. The project revisits the probability-estimation step of Xenopoulos, Doraiswamy, and Silva, *Valuing Player Actions in Counter-Strike: Global Offensive* ([arXiv:2011.01324](https://arxiv.org/html/2011.01324v2)).
 
-- [December 8 presentation PDF](poster/mirage_columbia_presentation.pdf) · [Editable PowerPoint with speaker notes](poster/mirage_columbia_presentation.pptx)
-- [Two-page project report](report/group_mirage_2page_report.pdf) · [Results and figures](results/README.md)
+## Final deliverables
 
-## Live demo
+| Deliverable | Files |
+| --- | --- |
+| Final report (2 pages) | [PDF](report/mirage_final_report.pdf) |
+| Final presentation (December 8, 10 slides) | [PDF](poster/mirage_columbia_presentation.pdf) · [PowerPoint with speaker notes](poster/mirage_columbia_presentation.pptx) |
+| Live demo | [Team-model demo](poster/mirage_live_prediction.html) · [Three-model forecast replay](poster/mirage_replay.html) · [Static fallback](poster/mirage_replay_fallback.pdf) |
+| Results | [Result tables and figures](results/README.md) · [December analysis and reproduction](docs/mirage_december_followups.md) |
 
-Download the live prediction HTML and open it in a browser. It starts at 115 seconds in a held-out FaZe vs The MongolZ round. Select **Run team model** to compute the defender win probability from the recorded snapshot, then advance in five-second steps. The forecast comparison replay shows all three archived model predictions. [Live team-model demo](poster/mirage_live_prediction.html) · [Forecast comparison replay](poster/mirage_replay.html) · [Static fallback](poster/mirage_replay_fallback.pdf)
+To use the demos, download the HTML files and open them in a browser. Both start 115 seconds into round 9 of the held-out FaZe vs. The MongolZ match (BLAST Bounty). Select **Run team model** to compute the logistic forecast from the recorded snapshot, then step forward five seconds at a time.
 
 ## Chosen result
 
-Figure 6 of the original paper shows forecasts improving later in rounds. To check that pattern in CS2, we hold the round sample fixed at five times from freeze end to 60 seconds. Equipment ablations follow the paper's Figure 7 observation about equipment value. [Original paper, Section V](https://arxiv.org/html/2011.01324v2#S5) · [Matched timing results](results/mirage_matched_timing_20261207.json)
+Figure 6 in Section V-B of the original paper shows that log loss and Brier score improve as a round develops. Model reliability therefore depends on when a forecast is made. We check whether that timing pattern holds in CS2. Every round is scored at all five timestamps, so a changing set of rounds cannot explain the comparison.
 
-## Repository contents
+The paper's Figure 7 also reports high equipment-value importance. That result motivates our group ablation and the equipment-value split. The paper measures importance by tree split gain. We instead measure the increase in held-out loss after refitting with fewer inputs.
+
+## Methodology
+
+- **Data.** [Awpy 3.3.0](https://awpy.readthedocs.io/) parses professional replays attributed to OpenCS2 and HLTV into snapshots taken every five seconds of play. [Replay sources](docs/DATA_SOURCES.md) · [Data guide](data/README.md)
+- **Outcome.** Whether the defending side (CT) wins the round.
+- **V1 baseline.** L2 logistic regression (C = 1) on 47 features available at each snapshot: time, alive counts, health, equipment and player-position summaries. Median imputation and scaling are fit on the training partition only.
+- **Neural models.** The small MLP uses the same V1 features. The pooled MLP adds living-player inputs and summarizes player embeddings by team with their mean and maximum. The player Transformer applies self-attention to the player tokens and a round token initialized from V1 features, then predicts from the round token.
+- **Splits.** Each historical block is fit on earlier events and scored on later held-out matches. Each round carries one unit of weight, divided across its prediction ticks.
+- **Metrics.** Round-weighted log loss (primary), winner accuracy at a 0.50 threshold, and, for the timing analysis, Brier score. Intervals use 2,000 paired whole-match bootstrap resamples.
+
+| Evaluation | Maps | Rounds | Ticks |
+| --- | ---: | ---: | ---: |
+| Historical holdout | 34 | 776 | 14,166 |
+| Singapore Major, Swiss stages 1–3 (models frozen November 21) | 34 | 711 | 12,840 |
+
+The two cohorts contain different matches.
+
+## Results
+
+### Forecasts improve as the round progresses
+
+On the same 644 historical held-out rounds, V1 log loss falls from 0.644 at freeze end to 0.421 at 60 s. [Exact metrics](results/mirage_matched_timing_20261207.json)
+
+| Seconds since freeze end | 0 | 15 | 30 | 45 | 60 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Log loss | 0.644 | 0.615 | 0.573 | 0.504 | 0.421 |
+| Brier score | 0.228 | 0.215 | 0.198 | 0.172 | 0.139 |
+| Accuracy | 59.8% | 63.7% | 67.7% | 73.1% | 80.0% |
+
+The 60 s minus freeze-end difference is −0.224 (paired 95% CI [−0.266, −0.179]). Both loss metrics move in the direction reported in Figure 6 of the paper, despite differences in game version, map coverage and sampling. Rounds that ended before 60 s are excluded, so the trend applies only to rounds observed at all five times.
+
+### Equipment drives the largest ablation effect
+
+Each row refits V1 without one feature group (full model: 0.44625). Cash stays in the model as an economy feature when equipment is removed. [Ablation figure](results/figures/mirage-v1-feature-ablation.png)
+
+| Group removed | Δ log loss | 95% CI |
+| --- | ---: | ---: |
+| Equipment | +0.05274 | [+0.03633, +0.07037] |
+| Player positions | +0.00556 | [+0.00162, +0.00951] |
+| Health | +0.00390 | [+0.00003, +0.00769] |
+
+On all 776 round openings (all ten players alive), equipment value alone scores 0.60492, compared with 0.67712 with no equipment information. With value present, adding the remaining equipment changes loss by +0.01027 (95% CI [−0.00259, +0.02229]). Adding the CT-minus-T rifle and AWP counts changes it by +0.00231 (95% CI [−0.00301, +0.00821]). Both intervals include zero. [Equipment split figure](results/figures/mirage-v1-equipment-split.png)
+
+### More complex models show uncertain benefit
+
+| Comparison | Log loss | Paired Δ [95% CI] |
+| --- | --- | ---: |
+| Historical: small MLP vs. logistic regression | 0.44374 vs. 0.44625 | −0.00252 [−0.01065, +0.00539] |
+| Historical: player Transformer vs. pooled MLP | — | +0.00523 [−0.00045, +0.01100] |
+| Singapore Swiss 1–3: Transformer vs. logistic regression | 0.42817 vs. 0.42352 | +0.00464 [−0.00249, +0.01210] |
+
+For the Singapore evaluation, logistic regression and a single-snapshot Transformer were fit on 49 maps and frozen on November 21. The original event protocol also includes playoffs. [Swiss scores](results/mirage_singapore_swiss_20261206.json) · [Freeze receipt](results/mirage_singapore_freeze_20261121.json)
+
+### Replay and error analysis
+
+In the FaZe replay, all three models raise their estimates after the last T falls while the bomb remains planted. The most confident 60 s error in the matched timing set comes from the Cologne Major: V1 gives the CT side a 97.9% chance to win with five CTs and four Ts alive, and the T side wins. Individual examples help inspect forecast updates but do not estimate average model quality.
+
+## Conclusions and future work
+
+- The clearest gains came from informative match state. Equipment value and round time are practical, compact predictors. The simple logistic model is a strong baseline.
+- Matching samples, training windows and round weights matters because snapshots from the same match share context. Checking identities against replay manifests and keeping the prospective evaluation separate made the results easier to audit.
+- These results cover professional Mirage and the available equipment and positional summaries. Next steps are a model fit specifically at freeze end, tests on new events and other maps, and more spatial context.
+- Round-level forecasts could be extended to match-win probabilities and checked for calibration on unseen matches. An out-of-sample backtest with executable prediction-market quotes (for example on Kalshi) could then test whether gaps between model and market prices give positive returns after fees and realistic delays. This is proposed research, not a tested strategy.
+
+## Repository layout
 
 | Location | Contents |
 | --- | --- |
-| [`code/`](code/README.md), [`configs/`](configs/), [`scripts/`](scripts/) | Pipeline, pinned experiment plans and command-line entry points |
-| [`data/`](data/README.md), [`docs/`](docs/) | Replay provenance, archive instructions, methodology and audit notes |
-| [`results/`](results/README.md) | Compact results, figures and paired intervals |
-| [`poster/`](poster/README.md), [`report/`](report/README.md) | Course slides, replay and summary report |
-
-## Re-implementation details
-
-Awpy, Polars, and PyArrow convert replays to five-second snapshots. The scikit-learn logistic baseline uses 47 contemporaneous features. The PyTorch comparisons test a small MLP and Transformers under matched splits. Historical fits train on earlier events and score held-out matches. Singapore Swiss stages 1–3 use two models frozen before the event. Round-weighted log loss is the primary metric, with Brier score and ROC AUC also reported for the frozen comparison. [Methodology and split details](docs/mirage_december_followups.md) · [Replay sources](data/README.md)
+| [`report/`](report/README.md) | Final report; earlier drafts in `report/archive/` |
+| [`poster/`](poster/README.md) | Final presentation and browser demos; rehearsal materials in `poster/archive/` |
+| [`results/`](results/README.md) | Compact result files, figures and paired intervals |
+| [`code/`](code/README.md) | `cs2_pipeline` package: parsing, validation, features, models, scoring |
+| [`scripts/`](scripts/) | Import, fitting, scoring, plotting and audit commands |
+| [`configs/`](configs/) | Pinned data manifests and evaluation plans |
+| [`docs/`](docs/) | Methodology, experiment logs and audit notes |
+| [`data/`](data/README.md) | Data preparation guide (replays and generated data are not committed) |
+| [`tests/`](tests/) | Unit and integration tests |
 
 ## Reproduction
 
@@ -44,28 +114,18 @@ uv run --frozen python -m pytest -q
 uv run --frozen ruff check code/src scripts tests
 ```
 
-The fixture download is 347 MB. It should produce 18 rounds and 295 prediction ticks, a JSON model, and a Parquet file of win probabilities. Run with fresh output paths. Install the `temporal` extra on Windows or Linux with a compatible NVIDIA CUDA driver for the archived Transformer studies. Historical V1 scoring uses CPU. The frozen Swiss scorer uses the recorded CUDA environment. [Archived inputs](data/README.md#december-archived-inputs) · [Full experiment commands](docs/mirage_december_followups.md#reproduction)
-
-## Results and insights
-
-| Evaluation | Coverage | Measured result |
-| --- | --- | --- |
-| Historical out-of-fold | 34 Mirage maps, 776 rounds, 14,166 ticks | On the same 644 rounds, V1 log loss fell from 0.644 at freeze end to 0.421 at 60 s. Removing equipment increased full-round loss by 0.05274. |
-| Frozen Singapore Swiss, interim | A separate 34 Mirage maps, 711 rounds, 12,840 ticks | Logistic regression and the primary single-snapshot Transformer scored 0.42352 and 0.42817. The paired 95% interval for the difference includes zero. |
-
-These CS2 results reproduce the direction of the paper's timing result under a fixed sampling grid. [Result tables and comparisons](results/README.md)
-
-## Conclusion
-
-Equipment value is a compact predictor on the historical holdout. Extra weapon counts and the more complex models show uncertain incremental gains. The original Singapore protocol includes playoffs. An opening-specific fit is future work. [Interpretation and limitations](docs/mirage_december_followups.md)
+The fixture download is 347 MB. It should produce 18 rounds and 295 prediction ticks, a JSON model, and a Parquet file of win probabilities. Use fresh output paths for each run. The archived Transformer studies need the `temporal` extra on Windows or Linux with a compatible NVIDIA CUDA driver. Historical V1 scoring runs on CPU. [Archived inputs](data/README.md#december-archived-inputs) · [Full experiment commands](docs/mirage_december_followups.md#reproduction)
 
 ## References
 
-- Xenopoulos, Doraiswamy, and Silva (2020), *Valuing Player Actions in Counter-Strike: Global Offensive*. [Full text](https://arxiv.org/html/2011.01324v2)
-- [Replay and software sources](docs/DATA_SOURCES.md) · [Dependencies](pyproject.toml)
+1. P. Xenopoulos, H. Doraiswamy, and C. Silva, "Valuing Player Actions in Counter-Strike: Global Offensive," [arXiv:2011.01324](https://arxiv.org/abs/2011.01324), 2020.
+2. Awpy contributors, [Awpy](https://awpy.readthedocs.io/), version 3.3.0.
+3. OpenCS2 / blanchon, HLTV CS2 Demos Dataset. See [data sources](docs/DATA_SOURCES.md).
+4. HLTV, professional match demos and scores. See [data sources](docs/DATA_SOURCES.md).
+5. scikit-learn and PyTorch. See the [pinned environment](pyproject.toml).
 
 ## Acknowledgements
 
-Prepared for Applied Deep Learning and AI at Columbia University. OpenAI Codex assisted with implementation, verification and documentation. [Contribution history](https://github.com/Anogdo/cs2-round-win-prediction/commits/main/)
+Prepared for Applied Deep Learning and AI at Columbia University. OpenAI Codex assisted with implementation, testing and documentation.
 
-The MIT License covers the original project software and its accompanying documentation. Third-party assets, including the replay data and the map overview, are attributed where used. [License](LICENSE) · [Data sources](docs/DATA_SOURCES.md) · [Demo credits](poster/README.md#demos)
+The MIT License covers the original project software and documentation. Third-party assets, including the replay data and the map overview, are attributed where used. [License](LICENSE) · [Data sources](docs/DATA_SOURCES.md) · [Demo credits](poster/README.md#demos)

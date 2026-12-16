@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "cs2-predictor"
 version = "0.1.0"
-description = "CS2 demo parsing, leakage-aware datasets and a round-win baseline"
+description = "Mirage round-win prediction in professional CS2: replay parsing, leakage-aware datasets, logistic and neural models (STAT UN3108 final project)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["awpy==3.3.0", "polars==2.1.0", "pyarrow==26.0.0"]

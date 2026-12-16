@@ -98,7 +98,7 @@ The November 21 freeze fits both models on 49 pre-event maps (1,079 rounds and 1
 | Matched logistic regression | 0.42352 | 0.13983 | 0.87605 |
 | Primary single-snapshot Transformer | 0.42817 | 0.14108 | 0.87322 |
 
-The primary difference was **+0.00464** with a paired 95% interval of **[−0.00249, +0.01210]**. This is the interim Swiss readout. The original full-event protocol also includes playoffs. The compact scores include sensitivity checkpoints separately from the primary comparison. [Presentation slide](../poster/mirage_singapore_swiss_interim.pptx) · [Scores by stage and checkpoint](../results/mirage_singapore_swiss_20261206.json)
+The primary difference was **+0.00464** with a paired 95% interval of **[−0.00249, +0.01210]**. This is the interim Swiss readout. The original full-event protocol also includes playoffs. The compact scores include sensitivity checkpoints separately from the primary comparison. [Presentation slide](../poster/archive/mirage_singapore_swiss_interim.pptx) · [Scores by stage and checkpoint](../results/mirage_singapore_swiss_20261206.json)
 
 ## Reproduction
 

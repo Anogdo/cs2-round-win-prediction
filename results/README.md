@@ -11,7 +11,7 @@ V1 logistic regression scores the same 644 historical held-out rounds at 0, 15, 
 | Historical out-of-fold Mirage | 34 maps, 776 rounds and 14,166 ticks. The 0 s analysis uses one 5v5 opening from each round. | [Recency weighting, feature ablations, equipment split and weapon counts](../docs/mirage_december_followups.md#historical-design) · [Compact scores](mirage_v1_followups_20261207.json) |
 | Singapore Major Swiss stages 1–3 | A separate 34 maps, 711 rounds and 12,840 ticks, scored with the November 21 freeze. | [Interim evaluation](../docs/mirage_december_followups.md#singapore-swiss-stages-13) · [Stage and checkpoint scores](mirage_singapore_swiss_20261206.json) |
 
-The [presentation page](../poster/README.md#december-supplements) links the December figures and the Swiss summary slide.
+The [presentation page](../poster/README.md#figures-used-in-the-talk) links the December figures used in the final talk. The [final report](../report/mirage_final_report.pdf) summarizes these results.
 
 ## November 29 model comparisons
 
