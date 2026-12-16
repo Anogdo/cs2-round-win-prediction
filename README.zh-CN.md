@@ -72,4 +72,4 @@ uv run --frozen ruff check code/src scripts tests
 
 ## 致谢
 
-本项目为哥伦比亚大学 Applied Deep Learning and AI 课程准备。OpenAI Codex 协助了实现、测试和文档。
+本项目为哥伦比亚大学 Applied Deep Learning and AI 课程准备。OpenAI Codex 协助了实现、测试和文档。Claude（Anthropic）协助按最终报告和演示整理了本 GitHub 仓库。

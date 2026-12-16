@@ -126,6 +126,6 @@ The fixture download is 347 MB. It should produce 18 rounds and 295 prediction t
 
 ## Acknowledgements
 
-Prepared for Applied Deep Learning and AI at Columbia University. OpenAI Codex assisted with implementation, testing and documentation.
+Prepared for Applied Deep Learning and AI at Columbia University. OpenAI Codex assisted with implementation, testing and documentation. Claude (Anthropic) assisted with organizing this GitHub repository around the final report and presentation.
 
 The MIT License covers the original project software and documentation. Third-party assets, including the replay data and the map overview, are attributed where used. [License](LICENSE) · [Data sources](docs/DATA_SOURCES.md) · [Demo credits](poster/README.md#demos)
