@@ -62,7 +62,7 @@ Haonan Gong · 哥伦比亚大学 STAT UN3108 Applied Deep Learning and AI，202
 
 ## 仓库结构与复现
 
-目录说明和完整复现命令见[英文 README](README.md#repository-layout)。解析管线、数据格式、训练监控 UI 和测试细节见 [解析与训练管线使用说明](docs/pipeline_guide.zh-CN.md)。
+目录说明和完整复现命令见[英文 README](README.md#repository-layout)。脚本按用途分类见[脚本索引](scripts/README.md)，各阶段实验记录见[文档索引](docs/README.md)。解析管线、数据格式、训练监控 UI 和测试细节见 [解析与训练管线使用说明](docs/pipeline_guide.zh-CN.md)。
 
 ```powershell
 uv sync --frozen --extra dev --extra ml --extra context

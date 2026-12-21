@@ -92,9 +92,10 @@ In the FaZe replay, all three models raise their estimates after the last T fall
 | [`poster/`](poster/README.md) | Final presentation and browser demos; rehearsal materials in `poster/archive/` |
 | [`results/`](results/README.md) | Compact result files, figures and paired intervals |
 | [`code/`](code/README.md) | `cs2_pipeline` package: parsing, validation, features, models, scoring |
-| [`scripts/`](scripts/) | Import, fitting, scoring, plotting and audit commands |
+| [`scripts/`](scripts/README.md) | Import, fitting, scoring, plotting and audit commands, indexed by purpose |
 | [`configs/`](configs/) | Pinned data manifests and evaluation plans |
-| [`docs/`](docs/) | Methodology, experiment logs and audit notes |
+| [`docs/`](docs/README.md) | Methodology, guides and the experiment log by stage |
+| [`reports/`](reports/) | Machine-readable audits from the October–November experiments |
 | [`data/`](data/README.md) | Data preparation guide (replays and generated data are not committed) |
 | [`tests/`](tests/) | Unit and integration tests |
 
